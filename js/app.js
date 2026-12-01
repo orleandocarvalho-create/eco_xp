@@ -1409,6 +1409,7 @@
    * PAINEL 2: EMPRESA PARCEIRA
    * ====================================================================== */
   function renderPartnerPortal() {
+    renderPartnerSeals();
     $('partner-kpi-offers').textContent = state.partners.length;
     $('partner-kpi-coupons').textContent = state.redeemedCoupons.length;
     $('partner-kpi-used').textContent = state.redeemedCoupons.filter((c) => c.used).length;
@@ -1447,6 +1448,7 @@
       'Alimentação': 'local_cafe',
       'Papelaria e Impressão': 'menu_book',
       'Tecnologia & Reparo': 'build',
+      'Venda de Eletrônicos': 'devices',
       'Produtos Sustentáveis': 'shopping_bag',
       'Serviços & Cultura': 'local_activity'
     };
@@ -1456,6 +1458,7 @@
       company, cnpj, segment, campus, rewardTitle,
       rewardDesc: `Benefício cadastrado pela empresa parceira (${segment}). Contato: ${contact}.`,
       pointsCost, stock,
+      sellsElectronics: segment === 'Venda de Eletrônicos',
       icon: iconMap[segment] || 'storefront',
       color: '#4edea3',
       active: true
@@ -1707,11 +1710,53 @@
       .join('');
   }
 
+  function sealButtons(p, admin) {
+    const btn = (attr, icon, label, cls) => `<button type="button" ${attr}="${p.id}" class="px-2.5 py-1.5 rounded-lg text-[11px] font-bold flex items-center gap-1 ${cls}"><span class="material-symbols-outlined text-[15px]">${icon}</span>${label}</button>`;
+    const on = 'bg-primary/15 text-primary';
+    const off = 'bg-surface-high text-on-surface-variant';
+    if (!p.seal) {
+      return admin
+        ? btn('data-seal-issue', 'workspace_premium', 'Emitir Selo Verde', on) + btn('data-seal-electro', p.sellsElectronics ? 'check_box' : 'check_box_outline_blank', 'Vende eletrônicos', off)
+        : '<span class="text-[11px] text-on-surface-variant">Aguardando emissão pela administração</span>';
+    }
+    return `<span class="text-[11px] font-bold text-primary">${window.ECOXP_SELO.code(p)}</span>`
+      + btn('data-seal-cert', 'workspace_premium', 'Certificado', on)
+      + btn('data-seal-poster', 'qr_code_2', 'Cartaz com QR', on)
+      + (admin ? btn('data-seal-electro', p.sellsElectronics ? 'check_box' : 'check_box_outline_blank', 'Vende eletrônicos', off) : '');
+  }
+
+  function bindSealButtons(container, rerender) {
+    const find = (el, attr) => state.partners.find((x) => x.id === el.getAttribute(attr));
+    container.querySelectorAll('[data-seal-issue]').forEach((b) => b.addEventListener('click', () => {
+      const p = find(b, 'data-seal-issue');
+      p.seal = { issuedAt: new Date().toISOString() };
+      saveState(state); rerender();
+      showToast(`Selo Verde emitido para ${p.company}.`, 'workspace_premium');
+    }));
+    container.querySelectorAll('[data-seal-electro]').forEach((b) => b.addEventListener('click', () => {
+      const p = find(b, 'data-seal-electro');
+      p.sellsElectronics = !p.sellsElectronics;
+      saveState(state); rerender();
+    }));
+    const printer = (attr, fn) => container.querySelectorAll(`[${attr}]`).forEach((b) => b.addEventListener('click', () => {
+      if (!fn(find(b, attr))) showToast('Permita popups no navegador para abrir o documento.', 'warning');
+    }));
+    printer('data-seal-cert', (p) => window.ECOXP_SELO.certificate(p));
+    printer('data-seal-poster', (p) => window.ECOXP_SELO.poster(p));
+  }
+
+  function renderPartnerSeals() {
+    const box = $('partner-seal-list');
+    box.innerHTML = state.partners.map((p) => `<div class="rounded-xl bg-surface-lowest/75 p-3 flex flex-wrap items-center justify-between gap-2"><span class="text-xs font-bold text-on-surface">${escapeHtml(p.company)}</span><div class="flex flex-wrap items-center gap-1.5">${sealButtons(p, false)}</div></div>`).join('');
+    bindSealButtons(box, renderPartnerSeals);
+  }
+
   function renderAdminPartners() {
     $('admin-partners-list').innerHTML = state.partners
       .map(
         (p) => `
-      <div class="clean-card rounded-2xl p-4 flex items-center justify-between gap-3">
+      <div class="clean-card rounded-2xl p-4 space-y-3">
+       <div class="flex items-center justify-between gap-3">
         <div class="min-w-0">
           <span class="text-[10px] font-bold uppercase text-secondary">${escapeHtml(p.company)}</span>
           <h4 class="text-sm font-bold text-on-surface truncate">${escapeHtml(p.rewardTitle)}</h4>
@@ -1720,9 +1765,12 @@
         <button type="button" data-toggle-partner="${p.id}" class="px-3 py-1.5 rounded-xl text-xs font-bold flex-shrink-0 ${p.active !== false ? 'bg-primary/15 text-primary' : 'bg-surface-high text-on-surface-variant'}">
           ${p.active !== false ? 'Ativo' : 'Pausado'}
         </button>
+       </div>
+       <div class="flex flex-wrap items-center gap-1.5 pt-2 border-t border-white/5">${sealButtons(p, true)}</div>
       </div>`
       )
       .join('');
+    bindSealButtons($('admin-partners-list'), renderAdminPartners);
 
     $('admin-partners-list').querySelectorAll('[data-toggle-partner]').forEach((b) => {
       b.addEventListener('click', () => {
@@ -1836,6 +1884,7 @@ Coordenação EcoXP • UFMS (Equipe Skylia)`;
       'Alimentação': 'local_cafe',
       'Papelaria e Impressão': 'menu_book',
       'Tecnologia & Reparo': 'build',
+      'Venda de Eletrônicos': 'devices',
       'Produtos Sustentáveis': 'shopping_bag',
       'Serviços & Cultura': 'local_activity'
     };
@@ -1845,6 +1894,7 @@ Coordenação EcoXP • UFMS (Equipe Skylia)`;
       company, cnpj, segment, campus, rewardTitle,
       rewardDesc: `Benefício cadastrado pela Administração EcoXP (${segment}).`,
       pointsCost, stock,
+      sellsElectronics: segment === 'Venda de Eletrônicos',
       icon: iconMap[segment] || 'storefront',
       color: '#4edea3',
       active: true
