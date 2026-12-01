@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" fill="none">
+  <defs>
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="128" y2="128" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0f1d38"/>
+      <stop offset="100%" stop-color="#062825"/>
+    </linearGradient>
+    <linearGradient id="ecoGrad" x1="20" y1="18" x2="108" y2="110" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#4edea3"/>
+      <stop offset="55%" stop-color="#10b981"/>
+      <stop offset="100%" stop-color="#4cd7f6"/>
+    </linearGradient>
+  </defs>
+  <rect width="128" height="128" rx="30" fill="url(#bgGrad)"/>
+  <rect x="3" y="3" width="122" height="122" rx="27" stroke="url(#ecoGrad)" stroke-opacity="0.45" stroke-width="3"/>
+  <!-- Circuit leaf shape -->
+  <path d="M95 31C62 31 37 49 34 83C33.5 89 35 94 37 97C47 93 64 91 77 80C91 68 96 50 95 31Z" fill="url(#ecoGrad)" fill-opacity="0.18" stroke="url(#ecoGrad)" stroke-width="4.5" stroke-linejoin="round"/>
+  <!-- Circuit vein + XP spark -->
+  <path d="M36 96L64 68L78 68" stroke="#4edea3" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M55 77L55 58L69 47" stroke="#4cd7f6" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="81" cy="68" r="5" fill="#4edea3"/>
+  <circle cx="71" cy="45" r="4.5" fill="#4cd7f6"/>
+  <circle cx="36" cy="96" r="4.5" fill="#4edea3"/>
+  <!-- Subtle recycle arc -->
+  <path d="M27 52C31 35 46 23 64 22" stroke="#4cd7f6" stroke-width="3.5" stroke-linecap="round" stroke-dasharray="6 7" opacity="0.8"/>
+</svg>
