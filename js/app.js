@@ -30,6 +30,7 @@
   let currentRankPeriod = 'mensal';
   let collectorFilter = 'pending';
   let pendingRejectId = null;
+  let pendingProductId = null; // produto escolhido no catálogo da página inicial
   let selectedPointId = null;
   let mapSatelliteMode = false;
   let gmapInstance = null;
@@ -283,6 +284,7 @@
     if (!VIEW_TITLES[view]) view = getDefaultViewForRole(state.role);
     if (currentView === 'scanner' && view !== 'scanner') stopCamera();
     if (currentView === 'descarte' && view !== 'descarte') stopValCamera();
+    if (view !== 'descarte') pendingProductId = null;
     currentView = view;
 
     const isWelcome = view === 'welcome';
@@ -874,21 +876,35 @@
     }
   }
 
+  function selectedProduct() {
+    return window.ECOXP_CATALOG.byId($('val-product-select').value) || null;
+  }
+
+  function selectProduct(productId) {
+    const item = window.ECOXP_CATALOG.byId(productId);
+    $('val-product-select').value = item ? item.id : '_outro';
+    $('val-category-select').value = item ? item.cat : 'outro';
+  }
+
+  function pointsFor(cat) {
+    const item = selectedProduct();
+    return item ? item.points : cat.points;
+  }
+
   function updateValidationPreview() {
     const catId = $('val-category-select').value;
     const cat = CATEGORIES[catId] || CATEGORIES.outro;
     validationSession.categoryId = cat.id;
 
-    const isCustom = cat.id === 'outro';
+    const product = selectedProduct();
+    const isCustom = !product;
     $('val-custom-item-wrap').classList.toggle('hidden', !isCustom);
 
     const typed = $('val-custom-item-input').value.trim();
-    const label = isCustom
-      ? (typed || 'Digite o nome do item acima...')
-      : (validationSession.itemName && validationSession.categoryId === cat.id && validationSession.identified ? validationSession.itemName : cat.name);
+    const label = product ? product.name : (typed || 'Digite o nome do item acima...');
 
     $('val-item-label').textContent = label;
-    $('val-points-preview').textContent = `+${cat.points} EcoPts`;
+    $('val-points-preview').textContent = `+${pointsFor(cat)} EcoPts`;
 
     // Atualiza botão de confirmação quando já leu QR e enviou foto
     if (validationSession.qrVerified && validationSession.photoReady && validationSession.accepted) {
@@ -900,7 +916,7 @@
       } else {
         btn.disabled = false;
         btn.className = 'w-full py-4 rounded-2xl bg-gradient-to-r from-primary to-primary-container text-on-primary font-display font-bold text-sm flex items-center justify-center gap-2 shadow-xl hover:brightness-105 cursor-pointer';
-        btn.innerHTML = `<span class="material-symbols-outlined text-[20px]">check_circle</span><span>Confirmar Descarte & Ganhar +${cat.points} EcoPts</span>`;
+        btn.innerHTML = `<span class="material-symbols-outlined text-[20px]">check_circle</span><span>Confirmar Descarte & Ganhar +${pointsFor(cat)} EcoPts</span>`;
       }
     }
   }
@@ -1115,9 +1131,11 @@
 
     const cat = CATEGORIES[res.categoryId] || CATEGORIES.outro;
     $('val-category-wrap').classList.remove('hidden');
-    $('val-category-select').value = cat.id;
+    const chosen = pendingProductId
+      || (validationSession.identified ? window.ECOXP_CATALOG.DEFAULT_BY_CATEGORY[cat.id] : null);
+    selectProduct(chosen);
 
-    if (!validationSession.identified || cat.id === 'outro') {
+    if (!chosen) {
       $('val-photo-pill').textContent = 'Informe o Item';
       $('val-photo-pill').className = 'text-xs font-bold text-amber-400';
       eligBox.className = 'rounded-xl p-3.5 bg-amber-500/15 border border-amber-500/40 flex items-start gap-2.5';
@@ -1137,9 +1155,9 @@
     eligBox.className = 'rounded-xl p-3.5 bg-primary/15 border border-primary/35 flex items-start gap-2.5';
     eligIcon.textContent = 'verified';
     eligIcon.className = 'material-symbols-outlined text-primary text-[22px] flex-shrink-0 mt-0.5';
-    eligTitle.textContent = `Pode ser descartado! Você ganhará +${cat.points} EcoPts`;
+    eligTitle.textContent = `Pode ser descartado! Você ganhará +${pointsFor(cat)} EcoPts`;
     eligTitle.className = 'block text-primary';
-    eligDesc.textContent = `${res.itemName} aprovado para depósito no ${validationSession.pevName}. Confirme abaixo para concluir.`;
+    eligDesc.textContent = `${selectedProduct().name} aprovado para depósito no ${validationSession.pevName}. Confirme abaixo para concluir.`;
 
     updateValidationPreview();
   }
@@ -1149,16 +1167,18 @@
     const catId = $('val-category-select').value;
     const cat = CATEGORIES[catId] || CATEGORIES.outro;
     const customTyped = $('val-custom-item-input').value.trim();
-    if (cat.id === 'outro' && customTyped.length < 3) {
+    const product = selectedProduct();
+    const pts = pointsFor(cat);
+    if (!product && customTyped.length < 3) {
       showToast('Digite o que você está descartando antes de confirmar.', 'edit_note');
       $('val-custom-item-input').focus();
       return;
     }
-    const itemLabel = cat.id === 'outro' ? customTyped : $('val-item-label').textContent;
+    const itemLabel = product ? product.name : customTyped;
     validationSession.itemName = itemLabel;
 
-    state.points += cat.points;
-    state.xpInLevel += Math.round(cat.points * 0.6);
+    state.points += pts;
+    state.xpInLevel += Math.round(pts * 0.6);
     if (state.xpInLevel >= 100) {
       state.level += 1;
       state.xpInLevel -= 100;
@@ -1182,7 +1202,7 @@
       categoryId: catId,
       pointCode: validationSession.pevCode,
       pointName: validationSession.pevName,
-      points: cat.points,
+      points: pts,
       photoUrl: validationSession.photoUrl,
       status: 'pending',
       rejectionReason: '',
@@ -1192,20 +1212,21 @@
     // Atualiza notificação para ADM e Coletor com foto e item concluído
     pushStaffNotification(
       `Foto recebida: ${itemLabel} (${validationSession.pevCode})`,
-      `${state.user.name} concluiu o descarte (${protocol}, +${cat.points} EcoPts). Foto anexada para conferência semanal.`,
+      `${state.user.name} concluiu o descarte (${protocol}, +${pts} EcoPts). Foto anexada para conferência semanal.`,
       validationSession.pevCode
     );
 
-    validationSession.lastEarnedPoints = cat.points;
+    validationSession.lastEarnedPoints = pts;
+    pendingProductId = null;
     validationSession.lastProtocol = protocol;
     updateQrStepper(3);
 
     $('btn-confirm-deposit').classList.add('hidden');
     $('val-receipt-card').classList.remove('hidden');
     $('receipt-congrats').textContent = `Parabéns, ${state.user.name.split(' ')[0]}!`;
-    $('receipt-points').textContent = `+${cat.points} EcoPts ganhos!`;
+    $('receipt-points').textContent = `+${pts} EcoPts ganhos!`;
     $('receipt-meta').textContent = `Pode realizar o descarte com segurança no ${validationSession.pevName}. Protocolo ${protocol} (+${cat.co2Kg.toFixed(2)} kg CO₂ evitados). Enviado para conferência semanal UFMS.`;
-    showToast(`Parabéns! +${cat.points} EcoPts creditados!`, 'celebration');
+    showToast(`Parabéns! +${pts} EcoPts creditados!`, 'celebration');
   }
 
   function buildShareAttitudeText() {
@@ -1971,7 +1992,10 @@ Coordenação EcoXP • UFMS (Equipe Skylia)`;
       const pt = getCampus().points.find((p) => p.code.toUpperCase() === code) || getCampus().points[0];
       showQrVerifiedState(code, pt.name);
     });
-    $('val-category-select').addEventListener('change', updateValidationPreview);
+    $('val-product-select').addEventListener('change', () => {
+      selectProduct($('val-product-select').value);
+      updateValidationPreview();
+    });
     $('val-custom-item-input').addEventListener('input', updateValidationPreview);
     $('btn-val-open-camera').addEventListener('click', () => openValCamera(false));
     $('btn-val-snap').addEventListener('click', captureValCameraPhoto);
@@ -2133,6 +2157,23 @@ Coordenação EcoXP • UFMS (Equipe Skylia)`;
 
   function init() {
     renderWelcomeTeam();
+    window.ECOXP_CATALOG.fillSelect($('val-product-select'));
+    document.querySelectorAll('[data-catalog]').forEach((root) => {
+      window.ECOXP_CATALOG.mount(root);
+      root.addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-product]');
+        if (!btn) return;
+        if (root.dataset.catalog === 'welcome') {
+          showToast('Escolha o painel Usuário para registrar este item.', 'person');
+          return;
+        }
+        pendingProductId = btn.dataset.product;
+        navigateTo('descarte');
+        switchDescarteTab('qr');
+        resetQrPendingState();
+        showToast(`${window.ECOXP_CATALOG.byId(pendingProductId).name}: leia o QR do PEV e envie a foto.`, 'qr_code_scanner');
+      });
+    });
     initScannerPresets();
     bindEvents();
     navigateTo(currentView);
