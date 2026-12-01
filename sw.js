@@ -1,10 +1,11 @@
-const CACHE_NAME = 'ecoxp-ufms-v3.4.0';
+const CACHE_NAME = 'ecoxp-ufms-v3.5.0';
 const CORE_ASSETS = [
   './',
   './index.html',
   './manifest.json',
   './css/styles.css',
   './js/data.js',
+  './js/catalog.js',
   './js/ai.js',
   './js/app.js',
   './assets/logo.svg',
