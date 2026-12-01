@@ -1,0 +1,1346 @@
+<!DOCTYPE html>
+<html class="dark" lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0b1326" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="description" content="EcoXP • UFMS — Plataforma inteligente de descarte consciente de resíduos eletroeletrônicos com IA, conferência semanal UFMS e troca de pontos em empresas parceiras." />
+  <title>EcoXP • UFMS — Economia Circular Inteligente</title>
+
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" type="image/svg+xml" href="./assets/logo.svg" />
+  <link rel="apple-touch-icon" href="./assets/icon-192.png" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet" />
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            surface: '#0b1326',
+            'surface-lowest': '#060e20',
+            'surface-low': '#131b2e',
+            'surface-container': '#171f33',
+            'surface-high': '#222a3d',
+            'surface-highest': '#2d3449',
+            'on-surface': '#e6ecff',
+            'on-surface-variant': '#a6b7b0',
+            outline: '#7c8d86',
+            primary: '#4edea3',
+            'primary-container': '#10b981',
+            'on-primary': '#003824',
+            secondary: '#4cd7f6',
+            'on-secondary': '#003640',
+            tertiary: '#adc6ff',
+            error: '#ffb4ab',
+            'error-container': '#93000a'
+          },
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            display: ['Plus Jakarta Sans', 'Inter', 'system-ui', 'sans-serif']
+          }
+        }
+      }
+    };
+  </script>
+  <link rel="stylesheet" href="./css/styles.css" />
+</head>
+<body class="eco-backdrop text-on-surface antialiased">
+
+  <div class="app-stage">
+    <div class="phone-shell" id="phone-shell">
+
+      <!-- ==================== HEADER LIMPO (SEM EXPOR API DE IA) ==================== -->
+      <header id="app-header" class="glass-header hidden fixed top-0 inset-x-0 z-40 h-16">
+        <div class="app-container h-full px-4 md:px-8 flex items-center justify-between gap-3">
+          <button type="button" id="btn-brand-home" class="flex items-center gap-2.5 min-w-0 text-left">
+            <img src="./assets/logo.svg" alt="EcoXP" class="w-9 h-9 rounded-xl flex-shrink-0" />
+            <div class="min-w-0">
+              <div class="flex items-center gap-1.5">
+                <span class="text-[10px] font-bold uppercase tracking-widest text-primary leading-none">EcoXP • UFMS</span>
+                <span id="header-role-badge" class="px-1.5 py-0.5 rounded bg-primary/15 text-primary text-[9px] font-bold uppercase">Usuário</span>
+              </div>
+              <h1 id="header-title" class="font-display text-sm md:text-base font-bold text-on-surface leading-tight truncate mt-0.5">Início</h1>
+            </div>
+          </button>
+
+          <!-- Navegação Desktop Dinâmica por Perfil -->
+          <nav id="desktop-nav" class="hidden md:flex items-center gap-1 bg-surface-low/80 p-1 rounded-2xl border border-white/5"></nav>
+
+          <!-- Ações Direita: Trocar Perfil + Menu -->
+          <div class="flex items-center gap-2 flex-shrink-0">
+            <button type="button" id="btn-switch-role" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-surface-high/90 hover:bg-surface-highest border border-white/10 text-xs font-semibold text-on-surface transition-colors">
+              <span class="material-symbols-outlined text-[16px] text-secondary">swap_horiz</span>
+              <span class="hidden sm:inline">Trocar Perfil</span>
+            </button>
+            <button type="button" id="btn-open-menu" aria-label="Menu" class="w-9 h-9 rounded-xl bg-surface-high/90 hover:bg-surface-highest flex items-center justify-center text-on-surface transition-colors">
+              <span class="material-symbols-outlined text-[20px]">menu</span>
+            </button>
+          </div>
+        </div>
+      </header>
+
+      <!-- ==================== CONTEÚDO PRINCIPAL ==================== -->
+      <main class="app-scroll welcome-mode" id="app-main">
+        <div class="app-container">
+
+          <!-- ==================== VIEW 0: TELA INICIAL (APRESENTAÇÃO, EQUIPE & ESCOLHA DE PAINEL) ==================== -->
+          <section id="view-welcome" class="view-section active">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 items-center">
+              <!-- Esquerda: Propósito + 3 Passos + Equipe Skylia -->
+              <div class="lg:col-span-7 space-y-5">
+                <div class="flex flex-col sm:flex-row items-center sm:items-center gap-4 text-center sm:text-left">
+                  <img src="./assets/logo.svg" alt="EcoXP Logo" class="w-16 h-16 md:w-20 md:h-20 rounded-2xl shadow-lg ring-1 ring-primary/30" />
+                  <div>
+                    <span class="inline-block px-3 py-1 rounded-full bg-primary/15 text-primary text-[10px] md:text-xs font-bold uppercase tracking-widest">
+                      Hackathon Núcleo de Formação Cidadã • UFMS 2026.2
+                    </span>
+                    <h1 class="font-display text-3xl md:text-5xl font-extrabold text-on-surface tracking-tight mt-1">EcoXP</h1>
+                  </div>
+                </div>
+
+                <p class="text-sm md:text-base text-on-surface-variant leading-relaxed">
+                  Plataforma universitária inteligente de <strong class="text-on-surface">descarte tecnológico consciente</strong>: identifique eletroeletrônicos com IA, descarte nos PEVs da UFMS com conferência semanal e troque <strong class="text-primary">EcoPts</strong> por produtos em empresas parceiras.
+                </p>
+
+                <div class="grid grid-cols-3 gap-3 text-center">
+                  <div class="clean-card rounded-2xl p-3.5 space-y-1">
+                    <span class="material-symbols-outlined text-primary text-[24px]">center_focus_strong</span>
+                    <span class="block text-xs font-bold text-on-surface">1. Identifique</span>
+                    <span class="block text-[10px] text-on-surface-variant">Scanner IA + PNRS</span>
+                  </div>
+                  <div class="clean-card rounded-2xl p-3.5 space-y-1">
+                    <span class="material-symbols-outlined text-secondary text-[24px]">fact_check</span>
+                    <span class="block text-xs font-bold text-on-surface">2. Descarte</span>
+                    <span class="block text-[10px] text-on-surface-variant">QR + Conferência UFMS</span>
+                  </div>
+                  <div class="clean-card rounded-2xl p-3.5 space-y-1">
+                    <span class="material-symbols-outlined text-amber-400 text-[24px]">redeem</span>
+                    <span class="block text-xs font-bold text-on-surface">3. Troque</span>
+                    <span class="block text-[10px] text-on-surface-variant">Produtos parceiros</span>
+                  </div>
+                </div>
+
+                <!-- Desenvolvido pela Equipe Skylia -->
+                <div class="clean-card rounded-2xl p-4 space-y-2.5">
+                  <div class="flex items-center justify-between">
+                    <span class="text-xs font-bold uppercase tracking-wider text-primary flex items-center gap-1.5">
+                      <span class="material-symbols-outlined text-[16px]">groups</span>
+                      Desenvolvido pela Equipe Skylia
+                    </span>
+                    <span class="text-[11px] text-on-surface-variant">Alunos UFMS</span>
+                  </div>
+                  <div id="welcome-team-list" class="grid grid-cols-1 sm:grid-cols-2 gap-2"></div>
+                </div>
+              </div>
+
+              <!-- Direita: Acesso aos 4 Painéis + Aceite Termos/LGPD -->
+              <div class="lg:col-span-5 clean-card rounded-2xl p-5 md:p-6 space-y-4">
+                <div>
+                  <h2 class="font-display text-lg font-extrabold text-on-surface">Escolha seu Painel de Acesso</h2>
+                  <p class="text-xs text-on-surface-variant mt-0.5">Selecione o perfil para testar o ecossistema completo:</p>
+                </div>
+
+                <label class="flex items-start gap-2.5 text-xs text-on-surface-variant leading-relaxed cursor-pointer bg-surface-lowest/75 rounded-xl p-3 border border-white/5">
+                  <input id="welcome-accept-check" type="checkbox" checked class="mt-0.5 w-4 h-4 accent-emerald-400 rounded" />
+                  <span>
+                    Li e concordo com os <button type="button" data-legal="terms" class="text-primary font-semibold hover:underline">Termos de Uso</button>, a <button type="button" data-legal="privacy" class="text-secondary font-semibold hover:underline">Política de Privacidade</button> e a <button type="button" data-legal="lgpd" class="text-secondary font-semibold hover:underline">LGPD</button>.
+                  </span>
+                </label>
+
+                <div class="space-y-2.5">
+                  <button type="button" data-enter-role="user" class="w-full p-3.5 rounded-xl bg-gradient-to-r from-primary to-primary-container text-on-primary text-left flex items-center justify-between gap-3 shadow-lg hover:brightness-105 transition-all">
+                    <div class="flex items-center gap-3 min-w-0">
+                      <span class="material-symbols-outlined text-[24px]">person</span>
+                      <div class="min-w-0">
+                        <span class="font-display text-sm font-extrabold block">Usuário Geral (Estudante / Servidor)</span>
+                        <span class="text-[11px] opacity-85 block truncate">Escanear, descartar e trocar EcoPts</span>
+                      </div>
+                    </div>
+                    <span class="material-symbols-outlined text-[20px]">arrow_forward</span>
+                  </button>
+
+                  <button type="button" data-enter-role="collector" class="w-full p-3.5 rounded-xl bg-surface-high hover:bg-surface-highest border border-secondary/35 text-left flex items-center justify-between gap-3 transition-colors">
+                    <div class="flex items-center gap-3 min-w-0">
+                      <span class="material-symbols-outlined text-secondary text-[24px]">fact_check</span>
+                      <div class="min-w-0">
+                        <span class="font-display text-sm font-bold text-on-surface block">Recolhimento UFMS (Conferência Semanal)</span>
+                        <span class="text-[11px] text-on-surface-variant block truncate">Validar entregas da semana ou estornar pontos</span>
+                      </div>
+                    </div>
+                    <span class="material-symbols-outlined text-on-surface-variant text-[19px]">chevron_right</span>
+                  </button>
+
+                  <button type="button" data-enter-role="partner" class="w-full p-3.5 rounded-xl bg-surface-high hover:bg-surface-highest border border-amber-400/30 text-left flex items-center justify-between gap-3 transition-colors">
+                    <div class="flex items-center gap-3 min-w-0">
+                      <span class="material-symbols-outlined text-amber-400 text-[24px]">storefront</span>
+                      <div class="min-w-0">
+                        <span class="font-display text-sm font-bold text-on-surface block">Empresa Parceira</span>
+                        <span class="text-[11px] text-on-surface-variant block truncate">Cadastrar produtos e validar cupons de troca</span>
+                      </div>
+                    </div>
+                    <span class="material-symbols-outlined text-on-surface-variant text-[19px]">chevron_right</span>
+                  </button>
+
+                  <button type="button" data-enter-role="admin" class="w-full p-3.5 rounded-xl bg-surface-high hover:bg-surface-highest border border-tertiary/30 text-left flex items-center justify-between gap-3 transition-colors">
+                    <div class="flex items-center gap-3 min-w-0">
+                      <span class="material-symbols-outlined text-tertiary text-[24px]">admin_panel_settings</span>
+                      <div class="min-w-0">
+                        <span class="font-display text-sm font-bold text-on-surface block">Administrador (ADM)</span>
+                        <span class="text-[11px] text-on-surface-variant block truncate">Indicadores globais, parceiros e configurações</span>
+                      </div>
+                    </div>
+                    <span class="material-symbols-outlined text-on-surface-variant text-[19px]">chevron_right</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- =========================================================================
+               PAINEL 1: USUÁRIO GERAL (Início, Scanner IA, Descarte, Trocas, EcoBot)
+          ========================================================================= -->
+          <section id="view-inicio" class="view-section space-y-5">
+            <div class="flex flex-wrap items-center justify-between gap-3">
+              <div>
+                <h2 class="font-display text-2xl md:text-3xl font-extrabold text-on-surface">Olá, <span id="dash-user-name">Juliana</span>!</h2>
+                <select id="dash-campus-select" aria-label="Câmpus UFMS" class="bg-transparent text-xs md:text-sm font-semibold text-primary focus:outline-none cursor-pointer -ml-0.5 mt-0.5">
+                  <option value="cpcs" class="bg-surface-low text-on-surface">📍 CPCS • Chapadão do Sul</option>
+                  <option value="cg" class="bg-surface-low text-on-surface">📍 CG • Cidade Universitária</option>
+                  <option value="cppp" class="bg-surface-low text-on-surface">📍 CPPP • Ponta Porã</option>
+                  <option value="cptl" class="bg-surface-low text-on-surface">📍 CPTL • Três Lagoas</option>
+                  <option value="cpar" class="bg-surface-low text-on-surface">📍 CPAR • Paranaíba</option>
+                </select>
+              </div>
+              <button type="button" id="btn-replay-tour" class="px-3.5 py-2 rounded-full bg-surface-high hover:bg-surface-highest text-xs font-semibold text-secondary flex items-center gap-1.5 transition-colors">
+                <span class="material-symbols-outlined text-[16px]">help</span>
+                <span>Guia Rápido</span>
+              </button>
+            </div>
+
+            <!-- Alertas de Auditoria Semanal (Estorno / Validação) -->
+            <div id="user-audit-alerts" class="space-y-2.5"></div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+              <div class="lg:col-span-7 space-y-5">
+                <div id="tour-target-balance" class="clean-card-emerald rounded-2xl p-5 md:p-6 space-y-4">
+                  <div class="flex items-center justify-between gap-3">
+                    <div>
+                      <span class="text-xs font-semibold uppercase tracking-wider text-on-surface-variant">Seu Saldo</span>
+                      <div class="flex items-baseline gap-2.5 mt-1">
+                        <span id="dash-points" class="font-display text-4xl md:text-5xl font-extrabold text-primary">480</span>
+                        <span class="font-display text-lg font-bold text-on-surface">EcoPts</span>
+                      </div>
+                    </div>
+                    <button type="button" id="btn-dash-exchange" class="px-4 py-2.5 rounded-xl bg-primary text-on-primary text-xs md:text-sm font-bold flex items-center gap-1.5 shadow hover:brightness-105 active:scale-95 transition-all">
+                      <span class="material-symbols-outlined text-[18px]">redeem</span>
+                      <span>Trocar Pontos</span>
+                    </button>
+                  </div>
+
+                  <div class="space-y-1.5">
+                    <div class="flex justify-between text-xs">
+                      <span id="dash-level-text" class="text-on-surface-variant font-medium">Nível 3 • Guardião Tech</span>
+                      <span id="dash-xp-text" class="text-primary font-bold">70 / 100 XP</span>
+                    </div>
+                    <div class="w-full h-2.5 rounded-full bg-surface-lowest overflow-hidden">
+                      <div id="dash-xp-bar" class="h-full rounded-full bg-gradient-to-r from-primary to-secondary glow-bar transition-all duration-500" style="width: 70%;"></div>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="grid grid-cols-2 gap-3.5">
+                  <button type="button" data-nav="scanner" class="clean-card rounded-2xl p-5 text-left space-y-3 hover:border-primary/45 active:scale-[0.98] transition-all">
+                    <div class="w-12 h-12 rounded-xl bg-primary/15 text-primary flex items-center justify-center">
+                      <span class="material-symbols-outlined text-[26px]">center_focus_strong</span>
+                    </div>
+                    <div>
+                      <span class="font-display text-base font-bold text-on-surface block">Scanner IA</span>
+                      <span class="text-xs text-on-surface-variant">Fotografe e identifique o resíduo</span>
+                    </div>
+                  </button>
+
+                  <button type="button" id="btn-dash-validate" class="clean-card rounded-2xl p-5 text-left space-y-3 hover:border-secondary/45 active:scale-[0.98] transition-all">
+                    <div class="w-12 h-12 rounded-xl bg-secondary/15 text-secondary flex items-center justify-center">
+                      <span class="material-symbols-outlined text-[26px]">qr_code_scanner</span>
+                    </div>
+                    <div>
+                      <span class="font-display text-base font-bold text-on-surface block">Registrar no PEV</span>
+                      <span class="text-xs text-on-surface-variant">Leia o QR Code e gere EcoPts</span>
+                    </div>
+                  </button>
+                </div>
+              </div>
+
+              <div class="lg:col-span-5 space-y-4">
+                <div class="clean-card rounded-2xl p-5 space-y-3">
+                  <div class="flex items-center justify-between text-sm">
+                    <span id="dash-challenge-title" class="font-display font-bold text-on-surface">Meta Piloto CPCS 2026.2</span>
+                    <span id="dash-challenge-pct" class="font-bold text-primary">68%</span>
+                  </div>
+                  <div class="w-full h-2.5 rounded-full bg-surface-lowest overflow-hidden">
+                    <div id="dash-challenge-bar" class="h-full rounded-full bg-primary glow-bar transition-all duration-500" style="width: 68%;"></div>
+                  </div>
+                  <div class="flex items-center justify-between text-xs text-on-surface-variant">
+                    <span id="dash-challenge-count">68 de 100 descartes validados</span>
+                    <span id="dash-co2" class="text-secondary font-semibold">14.2 kg CO₂ est.</span>
+                  </div>
+                </div>
+
+                <!-- Meus Últimos Descartes & Status de Conferência Semanal -->
+                <div class="clean-card rounded-2xl p-4 space-y-2.5">
+                  <div class="flex items-center justify-between">
+                    <span class="text-xs font-bold text-on-surface">Meus Descartes (Conferência UFMS)</span>
+                    <span class="text-[10px] text-on-surface-variant">Auditoria semanal</span>
+                  </div>
+                  <div id="user-deposits-status-list" class="space-y-2"></div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- SCANNER IA -->
+          <section id="view-scanner" class="view-section space-y-4">
+            <div id="scanner-presets" class="flex gap-2 overflow-x-auto pb-1 no-scrollbar"></div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+              <div class="lg:col-span-7 space-y-3">
+                <div class="relative w-full rounded-2xl overflow-hidden bg-surface-lowest border border-white/10 aspect-[4/3] flex flex-col">
+                  <video id="scanner-video" autoplay playsinline muted class="hidden absolute inset-0 w-full h-full object-cover"></video>
+                  <img id="scanner-preview-img" alt="Resíduo analisado" class="absolute inset-0 w-full h-full object-cover" />
+                  <canvas id="scanner-canvas" class="hidden"></canvas>
+                  <div class="absolute inset-0 bg-gradient-to-t from-surface-lowest/90 via-transparent to-surface-lowest/60 pointer-events-none"></div>
+
+                  <div class="relative z-10 flex items-center justify-between px-4 py-2.5 text-xs">
+                    <span class="font-bold uppercase tracking-wider text-primary flex items-center gap-1.5">
+                      <span class="w-2 h-2 rounded-full bg-primary animate-pulse"></span> Reconhecimento IA
+                    </span>
+                    <span id="hud-confidence" class="px-2.5 py-0.5 rounded-full bg-surface-highest/90 font-bold text-primary">97.4%</span>
+                  </div>
+
+                  <div class="relative z-10 flex-1 flex items-center justify-center p-6">
+                    <div class="relative w-[78%] h-[78%] rounded-xl border border-primary/30">
+                      <div class="scan-laser"></div>
+                    </div>
+                  </div>
+
+                  <div class="relative z-10 flex items-center justify-between gap-2 px-4 py-3 bg-surface-lowest/85">
+                    <div class="flex items-center gap-2">
+                      <button type="button" id="btn-toggle-camera" class="px-3.5 py-2 rounded-xl bg-surface-high hover:bg-surface-highest text-xs font-semibold text-on-surface flex items-center gap-1.5 transition-colors">
+                        <span class="material-symbols-outlined text-[17px] text-secondary">videocam</span>
+                        <span id="btn-camera-label">Abrir Câmera</span>
+                      </button>
+                      <button type="button" id="btn-capture-frame" class="hidden px-3.5 py-2 rounded-xl bg-primary text-on-primary text-xs font-bold flex items-center gap-1.5">
+                        <span class="material-symbols-outlined text-[17px]">photo_camera</span>
+                        <span>Analisar</span>
+                      </button>
+                    </div>
+                    <label class="px-3.5 py-2 rounded-xl bg-surface-high hover:bg-surface-highest text-xs font-semibold text-on-surface flex items-center gap-1.5 cursor-pointer transition-colors">
+                      <span class="material-symbols-outlined text-[17px] text-primary">upload</span>
+                      <span>Enviar Foto</span>
+                      <input type="file" id="input-upload-waste" accept="image/*" capture="environment" class="hidden" />
+                    </label>
+                  </div>
+                </div>
+
+                <div id="scanner-loading" class="hidden clean-card rounded-2xl p-4 flex items-center gap-3">
+                  <span class="material-symbols-outlined text-secondary animate-spin">progress_activity</span>
+                  <span class="text-xs text-on-surface">Analisando imagem com Inteligência Artificial...</span>
+                </div>
+              </div>
+
+              <div class="lg:col-span-5 space-y-4">
+                <div id="scanner-diagnosis-card" class="clean-card rounded-2xl p-5 space-y-3.5">
+                  <div class="flex items-start justify-between gap-2">
+                    <div class="min-w-0">
+                      <span class="text-[10px] font-bold uppercase tracking-wider text-secondary">Classificação Assistida</span>
+                      <h2 id="diag-title" class="font-display text-lg font-bold text-on-surface mt-0.5">Pilha Alcalina AA</h2>
+                    </div>
+                    <span id="diag-badge" class="px-2.5 py-1 rounded-full text-xs font-bold bg-primary/15 text-primary flex-shrink-0">+50 EcoPts</span>
+                  </div>
+
+                  <div id="diag-hazard-box" class="rounded-xl p-3 bg-amber-500/12 border border-amber-500/30 flex items-start gap-2.5">
+                    <span id="diag-hazard-icon" class="material-symbols-outlined text-amber-400 text-[20px] flex-shrink-0 mt-0.5">warning</span>
+                    <div>
+                      <span id="diag-hazard-title" class="block text-xs font-bold text-amber-300">Risco Químico</span>
+                      <p id="diag-hazard-text" class="text-xs text-on-surface/90 mt-0.5 leading-relaxed"></p>
+                    </div>
+                  </div>
+
+                  <ul id="diag-checklist" class="space-y-1.5 text-xs text-on-surface-variant"></ul>
+
+                  <div class="pt-3 border-t border-white/10 space-y-2.5">
+                    <label for="diag-category-override" class="block text-[10px] font-bold uppercase tracking-wider text-secondary">Supervisão Humana (Confirme ou Ajuste)</label>
+                    <select id="diag-category-override" class="w-full rounded-xl bg-surface-lowest border border-white/10 px-3 py-2.5 text-xs text-on-surface focus:outline-none focus:border-secondary">
+                      <option value="pilhas">Pilhas e Baterias (+50 EcoPts)</option>
+                      <option value="placas">Placas Eletrônicas (+120 EcoPts)</option>
+                      <option value="perifericos">Teclados, Mouses e Periféricos (+65 EcoPts)</option>
+                      <option value="cabos">Cabos e Carregadores (+40 EcoPts)</option>
+                      <option value="celulares">Celulares e Portáteis (+100 EcoPts)</option>
+                      <option value="outro">Outro resíduo eletrônico (digitar • +45 EcoPts)</option>
+                      <option value="lampadas">Lâmpadas — NÃO aceito no PEV</option>
+                    </select>
+                    <div id="diag-custom-item-wrap" class="hidden space-y-1">
+                      <label for="diag-custom-item-input" class="block text-[11px] font-semibold text-amber-300">Digite o que você está descartando:</label>
+                      <input id="diag-custom-item-input" type="text" placeholder="Ex.: Roteador Wi-Fi, fonte ATX, fone Bluetooth..." class="w-full rounded-xl bg-surface-lowest border border-amber-400/50 focus:border-primary focus:outline-none px-3 py-2 text-xs text-on-surface" />
+                    </div>
+                    <label id="diag-reuse-wrap" class="flex items-start gap-2 text-xs text-on-surface-variant cursor-pointer">
+                      <input id="diag-confirm-broken" type="checkbox" checked class="mt-0.5 accent-emerald-400" />
+                      <span>Confirmo que o item não funciona (se funcionar, priorize doação/reparo).</span>
+                    </label>
+                  </div>
+                </div>
+
+                <button type="button" id="btn-scanner-find-point" class="w-full py-3.5 px-4 rounded-2xl bg-primary text-on-primary font-display font-bold text-sm flex items-center justify-center gap-2 shadow-lg hover:brightness-105 transition-all">
+                  <span class="material-symbols-outlined text-[19px]">near_me</span>
+                  <span id="btn-scanner-cta-text">Ir para Ecoponto no Câmpus</span>
+                </button>
+              </div>
+            </div>
+          </section>
+
+          <!-- DESCARTE (MAPA + QR CODE) -->
+          <section id="view-descarte" class="view-section space-y-5">
+            <div class="max-w-md grid grid-cols-2 p-1 rounded-xl bg-surface-low border border-white/5">
+              <button type="button" id="tab-btn-mapa" class="py-2.5 rounded-lg text-xs font-bold bg-primary text-on-primary transition-all">Mapa PEVs</button>
+              <button type="button" id="tab-btn-qr" class="py-2.5 rounded-lg text-xs font-bold text-on-surface-variant transition-all">Registrar QR Code</button>
+            </div>
+
+            <div id="subview-mapa" class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+              <div class="lg:col-span-7 space-y-4">
+                <div class="relative rounded-2xl overflow-hidden bg-surface-lowest border border-white/10 h-72 md:h-96 shadow-xl">
+                  <!-- Container da Google Maps JavaScript API (ativo quando chave configurada no ADM) -->
+                  <div id="google-map-canvas" class="hidden w-full h-full"></div>
+                  <!-- Mapa Real Google Maps interativo (ativo automaticamente mesmo sem API Key) -->
+                  <iframe id="google-map-embed" title="Mapa Google Maps dos Ecopontos UFMS" class="w-full h-full border-0" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+
+                  <div class="absolute top-3 left-3 flex items-center gap-1.5 z-10 pointer-events-none">
+                    <span id="map-campus-pill" class="px-3 py-1 rounded-full bg-surface-lowest/90 border border-primary/30 text-xs font-bold text-primary shadow-md backdrop-blur-md">CPCS • Chapadão do Sul</span>
+                  </div>
+                  <div class="absolute top-3 right-3 flex items-center gap-1.5 z-10">
+                    <button type="button" id="btn-toggle-map-type" class="px-2.5 py-1 rounded-full bg-surface-lowest/90 hover:bg-surface-high border border-white/15 text-[11px] font-semibold text-on-surface shadow-md backdrop-blur-md flex items-center gap-1">
+                      <span class="material-symbols-outlined text-[14px] text-primary">satellite_alt</span>
+                      <span id="map-type-label">Satélite</span>
+                    </button>
+                    <button type="button" id="btn-show-pev-photo" class="px-2.5 py-1 rounded-full bg-surface-lowest/90 hover:bg-surface-high border border-secondary/35 text-[11px] font-semibold text-secondary shadow-md backdrop-blur-md flex items-center gap-1">
+                      <span class="material-symbols-outlined text-[14px]">photo_camera</span> PEV Real
+                    </button>
+                  </div>
+                </div>
+                <div id="map-points-list" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5"></div>
+              </div>
+
+              <div class="lg:col-span-5">
+                <div class="clean-card rounded-2xl p-5 space-y-4">
+                  <div class="flex items-center justify-between gap-2">
+                    <span id="pt-distance" class="px-2.5 py-1 rounded-full bg-secondary/15 text-secondary text-xs font-bold">95m</span>
+                    <span id="pt-code-badge" class="font-mono text-xs text-on-surface-variant">UFMS-CPCS-01</span>
+                  </div>
+                  <div>
+                    <h3 id="pt-name" class="font-display text-lg font-bold text-on-surface">PEV Bloco Administrativo</h3>
+                    <p id="pt-location" class="text-xs text-on-surface-variant mt-0.5"></p>
+                    <p id="pt-address" class="text-[11px] text-secondary mt-1 flex items-center gap-1"></p>
+                  </div>
+                  <div class="space-y-1.5">
+                    <div class="flex justify-between text-xs">
+                      <span class="text-on-surface-variant">Ocupação</span>
+                      <span id="pt-capacity-text" class="font-bold text-primary">38%</span>
+                    </div>
+                    <div class="w-full h-2.5 rounded-full bg-surface-lowest overflow-hidden">
+                      <div id="pt-capacity-bar" class="h-full rounded-full bg-primary transition-all" style="width: 38%;"></div>
+                    </div>
+                  </div>
+                  <div id="pt-accepts-chips" class="flex flex-wrap gap-1.5"></div>
+                  <div class="grid grid-cols-2 gap-3 pt-1">
+                    <button type="button" id="btn-map-route" class="py-3 rounded-xl bg-surface-high hover:bg-surface-highest text-xs font-bold text-on-surface flex items-center justify-center gap-1.5">
+                      <span class="material-symbols-outlined text-secondary text-[18px]">directions_walk</span> Rota Maps
+                    </button>
+                    <button type="button" id="btn-map-validate" class="py-3 rounded-xl bg-primary text-on-primary text-xs font-bold flex items-center justify-center gap-1.5">
+                      <span class="material-symbols-outlined text-[18px]">qr_code_2</span> Descartar Aqui
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div id="subview-qr" class="hidden space-y-5">
+              <!-- Barra de Progresso do Fluxo no PEV (3 Etapas) -->
+              <div class="grid grid-cols-3 gap-2 text-center">
+                <div id="qr-stepper-1" class="rounded-xl p-2.5 bg-primary/15 border border-primary/40 text-xs font-bold text-primary">1. Ler QR do PEV</div>
+                <div id="qr-stepper-2" class="rounded-xl p-2.5 bg-surface-low border border-white/10 text-xs font-semibold text-on-surface-variant">2. Foto do Item</div>
+                <div id="qr-stepper-3" class="rounded-xl p-2.5 bg-surface-low border border-white/10 text-xs font-semibold text-on-surface-variant">3. Confirmação</div>
+              </div>
+
+              <div class="grid grid-cols-1 lg:grid-cols-2 gap-5 items-start">
+                <!-- ETAPA 1: LER QR CODE DO PONTO (DISPARA AVISO PARA ADM E COLETOR UFMS) -->
+                <div class="clean-card rounded-2xl p-5 space-y-3.5">
+                  <div class="flex items-center justify-between">
+                    <span class="text-sm font-bold text-on-surface">1. Ler QR Code do Ponto de Coleta</span>
+                    <span id="qr-status-pill" class="text-xs font-bold text-amber-400">Aguardando QR</span>
+                  </div>
+
+                  <div class="relative rounded-xl bg-surface-lowest border border-secondary/25 h-44 flex flex-col items-center justify-center overflow-hidden">
+                    <div id="qr-laser-bar" class="scan-laser"></div>
+                    <div id="qr-pending-ui" class="text-center px-4 space-y-1.5">
+                      <span class="material-symbols-outlined text-secondary text-[36px]">qr_code_scanner</span>
+                      <p class="text-xs font-semibold text-on-surface">Ao chegar ao PEV, escaneie o QR Code</p>
+                      <p class="text-[11px] text-on-surface-variant">Notifica o ADM e o Coletor UFMS da nova entrega</p>
+                    </div>
+                    <div id="qr-verified-ui" class="hidden flex-col items-center text-center px-4">
+                      <span class="material-symbols-outlined text-primary text-[38px]">check_circle</span>
+                      <p id="qr-verified-name" class="text-sm font-bold text-primary mt-1">PEV Reconhecido!</p>
+                      <p id="qr-verified-code" class="text-xs font-mono text-on-surface-variant">UFMS-CPCS-01</p>
+                    </div>
+                  </div>
+
+                  <!-- Aviso de que ADM e Coletor já foram notificados -->
+                  <div id="qr-notified-banner" class="hidden rounded-xl bg-secondary/12 border border-secondary/30 p-3 flex items-start gap-2 text-xs text-secondary">
+                    <span class="material-symbols-outlined text-[18px] flex-shrink-0 mt-0.5">notifications_active</span>
+                    <span><strong>Aviso enviado ao ADM e ao Coletor UFMS:</strong> novo produto chegando neste PEV. Agora envie a foto do item ao lado!</span>
+                  </div>
+
+                  <button type="button" id="btn-simulate-qr" class="w-full py-3 rounded-xl bg-surface-high hover:bg-surface-highest border border-secondary/30 text-xs font-bold text-secondary flex items-center justify-center gap-1.5">
+                    <span class="material-symbols-outlined text-[18px]">bolt</span> Simular Leitura QR do PEV
+                  </button>
+
+                  <div class="flex gap-2">
+                    <input id="input-pev-code" type="text" placeholder="Código manual: UFMS-CPCS-01" class="flex-1 rounded-xl bg-surface-lowest border border-white/10 px-3.5 py-2.5 text-xs font-mono uppercase text-on-surface focus:outline-none focus:border-secondary" />
+                    <button type="button" id="btn-apply-pev-code" class="px-4 py-2.5 rounded-xl bg-surface-highest hover:bg-surface-high text-xs font-bold text-on-surface">Validar</button>
+                  </div>
+                </div>
+
+                <!-- ETAPA 2 & 3: CÂMERA PARA FOTO DO PRODUTO + CONFIRMAÇÃO "PARABÉNS!" + COMPARTILHAR -->
+                <div class="space-y-4">
+                  <!-- Card Etapa 2: Câmera + Envio da Foto do Descarte -->
+                  <div id="val-photo-card" class="clean-card rounded-2xl p-5 space-y-3.5 opacity-60 pointer-events-none transition-opacity">
+                    <div class="flex items-center justify-between">
+                      <span class="text-sm font-bold text-on-surface">2. Fotografe o Produto Descartado</span>
+                      <span id="val-photo-pill" class="text-xs font-bold text-outline">Bloqueado</span>
+                    </div>
+
+                    <!-- Visor da Câmera / Prévia da Foto do Descarte -->
+                    <div class="relative rounded-xl overflow-hidden bg-surface-lowest border border-white/10 aspect-[16/10] flex items-center justify-center">
+                      <video id="val-camera-video" autoplay playsinline muted class="hidden w-full h-full object-cover"></video>
+                      <img id="val-photo-preview" alt="Foto do produto descartado" class="hidden w-full h-full object-cover" />
+                      <canvas id="val-camera-canvas" class="hidden"></canvas>
+                      <div id="val-camera-placeholder" class="text-center px-4 space-y-1.5">
+                        <span class="material-symbols-outlined text-primary text-[34px]">photo_camera</span>
+                        <p class="text-xs font-semibold text-on-surface">Leia o QR Code para abrir a câmera</p>
+                        <p class="text-[11px] text-on-surface-variant">A foto confirma que o item pode ser descartado no PEV</p>
+                      </div>
+                    </div>
+
+                    <!-- Controles da Câmera + Upload + Amostra Rápida -->
+                    <div class="flex flex-wrap gap-2">
+                      <button type="button" id="btn-val-open-camera" class="flex-1 py-2.5 px-3 rounded-xl bg-surface-high hover:bg-surface-highest text-xs font-bold text-on-surface flex items-center justify-center gap-1.5">
+                        <span class="material-symbols-outlined text-[17px] text-secondary">videocam</span>
+                        <span id="btn-val-cam-label">Abrir Câmera</span>
+                      </button>
+                      <button type="button" id="btn-val-snap" class="hidden flex-1 py-2.5 px-3 rounded-xl bg-primary text-on-primary text-xs font-bold flex items-center justify-center gap-1.5">
+                        <span class="material-symbols-outlined text-[17px]">photo_camera</span>
+                        <span>Tirar & Enviar Foto</span>
+                      </button>
+                      <label class="flex-1 py-2.5 px-3 rounded-xl bg-surface-high hover:bg-surface-highest text-xs font-bold text-on-surface flex items-center justify-center gap-1.5 cursor-pointer">
+                        <span class="material-symbols-outlined text-[17px] text-primary">upload</span>
+                        <span>Enviar Foto</span>
+                        <input type="file" id="input-val-photo-file" accept="image/*" capture="environment" class="hidden" />
+                      </label>
+                    </div>
+
+                    <!-- Atalho de demonstração para notebook sem webcam -->
+                    <div class="space-y-1.5">
+                      <span class="text-[10px] font-bold uppercase tracking-wider text-on-surface-variant">Ou selecione uma foto de demonstração:</span>
+                      <div id="val-demo-photos" class="flex gap-1.5 overflow-x-auto pb-0.5 no-scrollbar"></div>
+                    </div>
+
+                    <!-- Status da análise da foto enviada -->
+                    <div id="val-photo-analyzing" class="hidden rounded-xl bg-surface-lowest p-3 flex items-center gap-2.5 text-xs text-secondary">
+                      <span class="material-symbols-outlined animate-spin text-[18px]">progress_activity</span>
+                      <span>Verificando foto do item com IA...</span>
+                    </div>
+
+                    <!-- Resultado da Foto: Pode descartar ou Proibido -->
+                    <div id="val-photo-result" class="hidden space-y-3">
+                      <div id="val-eligibility-box" class="rounded-xl p-3.5 bg-primary/15 border border-primary/35 flex items-start gap-2.5">
+                        <span id="val-eligibility-icon" class="material-symbols-outlined text-primary text-[22px] flex-shrink-0 mt-0.5">verified</span>
+                        <div class="text-xs">
+                          <strong id="val-eligibility-title" class="block text-primary">Pode ser descartado no PEV!</strong>
+                          <p id="val-eligibility-desc" class="text-on-surface/90 mt-0.5"></p>
+                        </div>
+                      </div>
+
+                      <div id="val-category-wrap" class="space-y-2.5">
+                        <label class="block text-[10px] font-bold uppercase tracking-wider text-on-surface-variant" for="val-category-select">Categoria identificada (confirme ou ajuste):</label>
+                        <select id="val-category-select" class="w-full rounded-xl bg-surface-lowest border border-white/10 px-3.5 py-2.5 text-xs text-on-surface focus:outline-none focus:border-primary">
+                          <option value="pilhas">Pilhas e Baterias (+50 EcoPts)</option>
+                          <option value="placas">Placas Eletrônicas (+120 EcoPts)</option>
+                          <option value="perifericos">Teclados, Mouses e Periféricos (+65 EcoPts)</option>
+                          <option value="cabos">Cabos e Carregadores (+40 EcoPts)</option>
+                          <option value="celulares">Celulares e Portáteis (+100 EcoPts)</option>
+                          <option value="outro">Não está na lista — digitar o item (+45 EcoPts)</option>
+                        </select>
+                        <div id="val-custom-item-wrap" class="hidden space-y-1.5">
+                          <label class="block text-xs font-semibold text-amber-300" for="val-custom-item-input">A IA não identificou entre os itens cadastrados — digite o que está descartando: *</label>
+                          <input id="val-custom-item-input" type="text" placeholder="Ex.: Fonte de computador, roteador, controle remoto, fone..." class="w-full rounded-xl bg-surface-lowest border border-amber-400/55 focus:border-primary focus:outline-none px-3.5 py-2.5 text-xs text-on-surface" />
+                        </div>
+                        <div class="flex items-center justify-between text-xs bg-surface-lowest/75 rounded-xl p-3">
+                          <span id="val-item-label" class="font-semibold text-on-surface truncate">Pilha Alcalina AA</span>
+                          <span id="val-points-preview" class="font-display text-base font-extrabold text-primary flex-shrink-0 ml-2">+50 EcoPts</span>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <button type="button" id="btn-confirm-deposit" disabled class="w-full py-4 rounded-2xl bg-surface-highest text-outline font-display font-bold text-sm flex items-center justify-center gap-2 cursor-not-allowed">
+                    <span class="material-symbols-outlined text-[20px]">lock</span>
+                    <span>Leia o QR e envie a foto para confirmar</span>
+                  </button>
+
+                  <!-- ETAPA 3: CONFIRMAÇÃO CELEBRATÓRIA ("PARABÉNS!") + COMPARTILHAR -->
+                  <div id="val-receipt-card" class="hidden clean-card-emerald rounded-2xl p-6 text-center space-y-4">
+                    <div class="w-16 h-16 rounded-full bg-primary/20 text-primary flex items-center justify-center mx-auto">
+                      <span class="material-symbols-outlined text-[40px]">celebration</span>
+                    </div>
+                    <div class="space-y-1">
+                      <span class="inline-block px-3 py-1 rounded-full bg-primary/20 text-primary text-[11px] font-bold uppercase tracking-wider">Descarte Liberado no PEV!</span>
+                      <h3 id="receipt-congrats" class="font-display text-2xl font-extrabold text-on-surface mt-1">Parabéns, Juliana!</h3>
+                      <p id="receipt-points" class="font-display text-xl font-extrabold text-primary">+50 EcoPts ganhos!</p>
+                      <p id="receipt-meta" class="text-xs text-on-surface-variant leading-relaxed"></p>
+                    </div>
+
+                    <!-- Botão de Compartilhar (Incentivar outros colegas!) -->
+                    <div class="rounded-xl bg-surface-lowest/75 border border-primary/25 p-3.5 space-y-2.5">
+                      <p class="text-xs text-on-surface font-semibold">Inspire seus colegas da UFMS a descartar corretamente também!</p>
+                      <div class="grid grid-cols-2 gap-2">
+                        <button type="button" id="btn-share-attitude" class="py-2.5 px-3 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold flex items-center justify-center gap-1.5 shadow">
+                          <span class="material-symbols-outlined text-[17px]">share</span> Compartilhar
+                        </button>
+                        <button type="button" id="btn-share-whatsapp" class="py-2.5 px-3 rounded-xl bg-secondary text-on-secondary text-xs font-bold flex items-center justify-center gap-1.5">
+                          <span class="material-symbols-outlined text-[17px]">chat</span> WhatsApp
+                        </button>
+                      </div>
+                    </div>
+
+                    <div class="grid grid-cols-3 gap-2 pt-1">
+                      <button type="button" data-nav="trocas" class="py-2.5 rounded-xl bg-primary text-on-primary text-xs font-bold">Trocar Pontos</button>
+                      <button type="button" id="btn-val-new-flow" class="py-2.5 rounded-xl bg-surface-high text-on-surface text-xs font-bold">Novo Descarte</button>
+                      <button type="button" data-nav="inicio" class="py-2.5 rounded-xl bg-surface-high text-on-surface text-xs font-bold">Ver Saldo</button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- TROCAR PONTOS (VITRINE DO USUÁRIO) -->
+          <section id="view-trocas" class="view-section space-y-5">
+            <div class="flex flex-wrap items-center justify-between gap-3">
+              <div>
+                <h2 class="font-display text-xl md:text-2xl font-extrabold text-on-surface">Trocar EcoPts por Produtos</h2>
+                <p class="text-xs text-on-surface-variant">Benefícios oferecidos pelas empresas parceiras da rede UFMS.</p>
+              </div>
+              <div class="flex items-center gap-3">
+                <div class="px-3.5 py-2 rounded-xl bg-primary/12 border border-primary/25 text-xs">
+                  <span class="text-on-surface-variant mr-1">Saldo:</span>
+                  <strong id="store-points-balance" class="font-display text-primary">480 EcoPts</strong>
+                </div>
+                <button type="button" id="btn-show-my-coupons" class="px-3.5 py-2 rounded-xl bg-surface-high hover:bg-surface-highest border border-white/10 text-xs font-bold text-on-surface">
+                  Meus Cupons (<span id="coupons-count">1</span>)
+                </button>
+              </div>
+            </div>
+
+            <div id="partners-rewards-list" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+          </section>
+
+          <!-- ECOBOT IA & RANKINGS -->
+          <section id="view-comunidade" class="view-section space-y-5">
+            <div class="max-w-md grid grid-cols-2 p-1 rounded-xl bg-surface-low border border-white/5">
+              <button type="button" id="tab-btn-ecobot" class="py-2.5 rounded-lg text-xs font-bold bg-secondary text-on-secondary transition-all">EcoBot IA</button>
+              <button type="button" id="tab-btn-ranking" class="py-2.5 rounded-lg text-xs font-bold text-on-surface-variant transition-all">Rankings UFMS</button>
+            </div>
+
+            <div id="subview-ecobot" class="max-w-3xl space-y-3.5">
+              <div class="clean-card rounded-2xl p-4 flex items-center gap-3.5">
+                <div class="w-11 h-11 rounded-xl bg-gradient-to-tr from-primary to-secondary text-surface-lowest flex items-center justify-center flex-shrink-0">
+                  <span class="material-symbols-outlined text-[24px]">smart_toy</span>
+                </div>
+                <div>
+                  <span class="font-display text-base font-bold text-on-surface block">EcoBot UFMS</span>
+                  <p class="text-xs text-on-surface-variant">Assistente ambiental ancorado na PNRS (Lei 12.305/2010) e nos pontos da UFMS.</p>
+                </div>
+              </div>
+
+              <div id="chat-messages" class="clean-card rounded-2xl p-4 space-y-3 min-h-[260px] max-h-[400px] overflow-y-auto"></div>
+
+              <div class="flex flex-wrap gap-2">
+                <button type="button" class="quick-prompt-btn px-3.5 py-2 rounded-full bg-surface-high hover:bg-surface-highest text-xs text-on-surface">Bateria inchada?</button>
+                <button type="button" class="quick-prompt-btn px-3.5 py-2 rounded-full bg-surface-high hover:bg-surface-highest text-xs text-on-surface">Posso descartar lâmpada?</button>
+                <button type="button" class="quick-prompt-btn px-3.5 py-2 rounded-full bg-surface-high hover:bg-surface-highest text-xs text-on-surface">Como trocar EcoPts?</button>
+                <button type="button" class="quick-prompt-btn px-3.5 py-2 rounded-full bg-surface-high hover:bg-surface-highest text-xs text-on-surface">Privacidade (LGPD)</button>
+              </div>
+
+              <form id="chat-form" class="clean-card rounded-2xl p-2 flex items-center gap-2">
+                <input id="chat-input" type="text" autocomplete="off" placeholder="Digite sua dúvida ambiental..." class="flex-1 bg-transparent text-xs md:text-sm text-on-surface placeholder:text-on-surface-variant px-3 py-2 focus:outline-none" />
+                <button type="submit" class="w-10 h-10 rounded-xl bg-secondary text-on-secondary flex items-center justify-center flex-shrink-0">
+                  <span class="material-symbols-outlined text-[20px]">send</span>
+                </button>
+              </form>
+            </div>
+
+            <div id="subview-ranking" class="hidden grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+              <div class="lg:col-span-7 space-y-4">
+                <div class="flex items-center justify-between">
+                  <div class="inline-flex bg-surface-high rounded-full p-1 gap-1">
+                    <button type="button" data-rank-period="mensal" class="rank-period-btn px-3.5 py-1.5 rounded-full text-xs font-bold bg-surface-lowest text-primary">Câmpus</button>
+                    <button type="button" data-rank-period="geral" class="rank-period-btn px-3.5 py-1.5 rounded-full text-xs font-semibold text-on-surface-variant">Multi-Câmpus</button>
+                  </div>
+                  <span id="rank-campus-label" class="text-xs text-on-surface-variant">CPCS</span>
+                </div>
+                <div class="clean-card rounded-2xl p-5">
+                  <div id="rank-podium-grid" class="grid grid-cols-3 gap-3 items-end pt-2"></div>
+                </div>
+              </div>
+
+              <div class="lg:col-span-5 space-y-2.5">
+                <span class="text-sm font-bold text-on-surface block">Últimos Descartes no Câmpus</span>
+                <div id="community-feed-list" class="space-y-2.5"></div>
+              </div>
+            </div>
+          </section>
+
+          <!-- =========================================================================
+               PAINEL 2: EMPRESA PARCEIRA (Benefícios, Cadastro & Validação de Cupons)
+          ========================================================================= -->
+          <section id="view-partner-home" class="view-section space-y-5">
+            <div class="flex flex-wrap items-center justify-between gap-3">
+              <div>
+                <span class="text-xs font-bold uppercase tracking-wider text-amber-400">Portal da Empresa Parceira</span>
+                <h2 class="font-display text-2xl font-extrabold text-on-surface">Benefícios & Cupons EcoXP</h2>
+              </div>
+              <button type="button" data-nav="partner-register" class="px-4 py-2.5 rounded-xl bg-primary text-on-primary text-xs font-bold flex items-center gap-1.5">
+                <span class="material-symbols-outlined text-[18px]">add_business</span> Cadastrar Novo Benefício
+              </button>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+              <div class="clean-card rounded-2xl p-4">
+                <span class="text-xs text-on-surface-variant">Benefícios Publicados</span>
+                <span id="partner-kpi-offers" class="font-display text-3xl font-extrabold text-primary block mt-1">4</span>
+              </div>
+              <div class="clean-card rounded-2xl p-4">
+                <span class="text-xs text-on-surface-variant">Cupons Emitidos</span>
+                <span id="partner-kpi-coupons" class="font-display text-3xl font-extrabold text-secondary block mt-1">1</span>
+              </div>
+              <div class="clean-card rounded-2xl p-4">
+                <span class="text-xs text-on-surface-variant">Cupons Validados no Balcão</span>
+                <span id="partner-kpi-used" class="font-display text-3xl font-extrabold text-amber-400 block mt-1">0</span>
+              </div>
+            </div>
+
+            <div class="space-y-2.5">
+              <h3 class="font-display text-base font-bold text-on-surface">Produtos Ativos na Vitrine dos Estudantes</h3>
+              <div id="partner-portal-offers" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+            </div>
+          </section>
+
+          <section id="view-partner-register" class="view-section">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+              <div class="lg:col-span-5 clean-card-emerald rounded-2xl p-6 space-y-4">
+                <div class="w-12 h-12 rounded-2xl bg-primary/20 text-primary flex items-center justify-center">
+                  <span class="material-symbols-outlined text-[28px]">storefront</span>
+                </div>
+                <h2 class="font-display text-xl font-extrabold text-on-surface">Cadastrar Empresa Parceira</h2>
+                <p class="text-xs md:text-sm text-on-surface-variant leading-relaxed">
+                  Cadastre sua empresa e publique produtos ou descontos para troca por <strong class="text-primary">EcoPts</strong>. O benefício fica disponível imediatamente na vitrine dos estudantes da UFMS.
+                </p>
+                <ul class="space-y-2 text-xs text-on-surface/90">
+                  <li class="flex items-center gap-2"><span class="material-symbols-outlined text-primary text-[17px]">verified</span> Selo Empresa Amiga da Economia Circular</li>
+                  <li class="flex items-center gap-2"><span class="material-symbols-outlined text-secondary text-[17px]">confirmation_number</span> Validação rápida de cupons no balcão</li>
+                </ul>
+              </div>
+
+              <form id="partner-register-form" class="lg:col-span-7 clean-card rounded-2xl p-5 md:p-6 space-y-3.5">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                  <div>
+                    <label class="block text-xs font-semibold text-on-surface-variant mb-1" for="partner-company">Nome da Empresa / Comércio *</label>
+                    <input id="partner-company" type="text" required placeholder="Ex.: Livraria Pantanal" class="w-full rounded-xl bg-surface-lowest border border-white/10 focus:border-primary focus:outline-none px-3.5 py-2.5 text-xs text-on-surface" />
+                  </div>
+                  <div>
+                    <label class="block text-xs font-semibold text-on-surface-variant mb-1" for="partner-cnpj">CNPJ *</label>
+                    <input id="partner-cnpj" type="text" required placeholder="00.000.000/0001-00" class="w-full rounded-xl bg-surface-lowest border border-white/10 focus:border-primary focus:outline-none px-3.5 py-2.5 text-xs font-mono text-on-surface" />
+                  </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                  <div>
+                    <label class="block text-xs font-semibold text-on-surface-variant mb-1" for="partner-segment">Segmento *</label>
+                    <select id="partner-segment" class="w-full rounded-xl bg-surface-lowest border border-white/10 px-3 py-2.5 text-xs text-on-surface">
+                      <option value="Alimentação">Alimentação</option>
+                      <option value="Papelaria e Impressão">Papelaria / Gráfica</option>
+                      <option value="Tecnologia & Reparo">Tecnologia & Reparo</option>
+                      <option value="Produtos Sustentáveis">Loja Sustentável</option>
+                      <option value="Serviços & Cultura">Serviços / Cultura</option>
+                    </select>
+                  </div>
+                  <div>
+                    <label class="block text-xs font-semibold text-on-surface-variant mb-1" for="partner-campus">Cidade / Câmpus UFMS *</label>
+                    <select id="partner-campus" class="w-full rounded-xl bg-surface-lowest border border-white/10 px-3 py-2.5 text-xs text-on-surface">
+                      <option value="Chapadão do Sul (CPCS)">Chapadão do Sul (CPCS)</option>
+                      <option value="Campo Grande (Cidade Universitária)">Campo Grande (Cidade Universitária)</option>
+                      <option value="Ponta Porã (CPPP)">Ponta Porã (CPPP)</option>
+                      <option value="Três Lagoas (CPTL)">Três Lagoas (CPTL)</option>
+                      <option value="Paranaíba (CPAR)">Paranaíba (CPAR)</option>
+                      <option value="Todos os Câmpus UFMS">Todos os Câmpus UFMS</option>
+                    </select>
+                  </div>
+                </div>
+
+                <div>
+                  <label class="block text-xs font-semibold text-on-surface-variant mb-1" for="partner-reward">Produto ou Benefício para Troca *</label>
+                  <input id="partner-reward" type="text" required placeholder="Ex.: 15% OFF em livros ou Garrafa Térmica" class="w-full rounded-xl bg-surface-lowest border border-white/10 focus:border-primary focus:outline-none px-3.5 py-2.5 text-xs text-on-surface" />
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
+                  <div>
+                    <label class="block text-xs font-semibold text-on-surface-variant mb-1" for="partner-cost">Valor em EcoPts *</label>
+                    <input id="partner-cost" type="number" min="20" max="5000" value="150" required class="w-full rounded-xl bg-surface-lowest border border-white/10 px-3.5 py-2.5 text-xs text-on-surface" />
+                  </div>
+                  <div>
+                    <label class="block text-xs font-semibold text-on-surface-variant mb-1" for="partner-stock">Cupons / Mês *</label>
+                    <input id="partner-stock" type="number" min="1" max="500" value="20" required class="w-full rounded-xl bg-surface-lowest border border-white/10 px-3.5 py-2.5 text-xs text-on-surface" />
+                  </div>
+                  <div>
+                    <label class="block text-xs font-semibold text-on-surface-variant mb-1" for="partner-contact">Contato *</label>
+                    <input id="partner-contact" type="text" required placeholder="contato@empresa.com" class="w-full rounded-xl bg-surface-lowest border border-white/10 px-3.5 py-2.5 text-xs text-on-surface" />
+                  </div>
+                </div>
+
+                <button type="submit" class="w-full py-3.5 rounded-xl bg-gradient-to-r from-primary to-primary-container text-on-primary font-display font-bold text-sm flex items-center justify-center gap-2 shadow-lg">
+                  <span class="material-symbols-outlined text-[19px]">add_business</span>
+                  <span>Cadastrar Empresa & Publicar Benefício</span>
+                </button>
+              </form>
+            </div>
+          </section>
+
+          <section id="view-partner-coupons" class="view-section space-y-5">
+            <div class="max-w-2xl space-y-4">
+              <div>
+                <h2 class="font-display text-xl font-extrabold text-on-surface">Validar Cupom do Estudante</h2>
+                <p class="text-xs text-on-surface-variant">Digite o código apresentado pelo usuário no balcão ou valide na lista abaixo.</p>
+              </div>
+
+              <form id="partner-coupon-form" class="clean-card rounded-2xl p-4 flex flex-col sm:flex-row gap-2.5">
+                <input id="partner-coupon-input" type="text" placeholder="Ex.: ECO-CAFE-42" class="flex-1 rounded-xl bg-surface-lowest border border-white/10 px-3.5 py-2.5 text-xs font-mono uppercase text-on-surface focus:outline-none focus:border-primary" />
+                <button type="submit" class="px-5 py-2.5 rounded-xl bg-primary text-on-primary text-xs font-bold">Validar Entrega</button>
+              </form>
+
+              <div id="partner-coupons-list" class="space-y-2.5"></div>
+            </div>
+          </section>
+
+          <!-- =========================================================================
+               PAINEL 3: RESPONSÁVEL PELO RECOLHIMENTO UFMS (CONFERÊNCIA SEMANAL)
+          ========================================================================= -->
+          <section id="view-collector-weekly" class="view-section space-y-5">
+            <div class="flex flex-wrap items-center justify-between gap-3">
+              <div>
+                <span class="text-xs font-bold uppercase tracking-wider text-secondary">Recolhimento & Conferência Semanal • UFMS</span>
+                <h2 class="font-display text-2xl font-extrabold text-on-surface">Entregas Recebidas nos PEVs</h2>
+                <p class="text-xs text-on-surface-variant mt-0.5">Ao final de cada semana, confira fisicamente os itens recolhidos. Em caso de erro, estorne os pontos automaticamente.</p>
+              </div>
+              <button type="button" id="btn-close-weekly-batch" class="px-4 py-2.5 rounded-xl bg-secondary text-on-secondary text-xs font-bold flex items-center gap-1.5">
+                <span class="material-symbols-outlined text-[18px]">local_shipping</span> Fechar Lote Semanal
+              </button>
+            </div>
+
+            <!-- Alertas em Tempo Real de Novos Descartes nos PEVs (Coletor UFMS) -->
+            <div id="collector-live-alerts" class="space-y-2"></div>
+
+            <!-- KPIs da Semana -->
+            <div class="grid grid-cols-3 gap-3.5">
+              <div class="clean-card-amber rounded-2xl p-4">
+                <span class="text-xs text-amber-200 block">Pendentes na Semana</span>
+                <span id="col-kpi-pending" class="font-display text-3xl font-extrabold text-amber-400 block mt-1">2</span>
+              </div>
+              <div class="clean-card-emerald rounded-2xl p-4">
+                <span class="text-xs text-on-surface-variant block">Validados (OK)</span>
+                <span id="col-kpi-approved" class="font-display text-3xl font-extrabold text-primary block mt-1">1</span>
+              </div>
+              <div class="clean-card-danger rounded-2xl p-4">
+                <span class="text-xs text-red-200 block">Estornados (Erro)</span>
+                <span id="col-kpi-rejected" class="font-display text-3xl font-extrabold text-error block mt-1">0</span>
+              </div>
+            </div>
+
+            <!-- Filtro de Status -->
+            <div class="flex flex-wrap items-center gap-2">
+              <button type="button" data-col-filter="pending" class="col-filter-btn px-3.5 py-1.5 rounded-full text-xs font-bold bg-primary text-on-primary">Aguardando Conferência</button>
+              <button type="button" data-col-filter="approved" class="col-filter-btn px-3.5 py-1.5 rounded-full text-xs font-semibold bg-surface-high text-on-surface-variant">Validados</button>
+              <button type="button" data-col-filter="rejected" class="col-filter-btn px-3.5 py-1.5 rounded-full text-xs font-semibold bg-surface-high text-on-surface-variant">Estornados (Erro)</button>
+              <button type="button" data-col-filter="all" class="col-filter-btn px-3.5 py-1.5 rounded-full text-xs font-semibold bg-surface-high text-on-surface-variant">Todos</button>
+            </div>
+
+            <!-- Lista de Entregas para Conferência -->
+            <div id="collector-queue-list" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+          </section>
+
+          <!-- =========================================================================
+               PAINEL 4: ADMINISTRADOR (ADM • GESTÃO GLOBAL + API DE IA DISCRETA)
+          ========================================================================= -->
+          <section id="view-admin-overview" class="view-section space-y-5">
+            <div class="flex flex-wrap items-center justify-between gap-3">
+              <div>
+                <span class="text-xs font-bold uppercase tracking-wider text-tertiary">Painel Administrador • EcoXP UFMS</span>
+                <h2 class="font-display text-2xl font-extrabold text-on-surface">Visão Geral & Auditoria</h2>
+              </div>
+              <button type="button" id="btn-export-csv" class="px-4 py-2.5 rounded-xl bg-secondary text-on-secondary text-xs font-bold flex items-center gap-1.5">
+                <span class="material-symbols-outlined text-[18px]">download</span> Exportar CSV Auditoria
+              </button>
+            </div>
+
+            <!-- Alertas em Tempo Real de Novos Descartes nos PEVs (ADM) -->
+            <div id="admin-live-alerts" class="space-y-2"></div>
+
+            <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+              <div class="clean-card rounded-2xl p-4">
+                <span class="text-xs text-on-surface-variant">Descartes Registrados</span>
+                <span id="adm-kpi-total" class="font-display text-3xl font-extrabold text-primary block mt-1">68</span>
+              </div>
+              <div class="clean-card rounded-2xl p-4">
+                <span class="text-xs text-on-surface-variant">Pendentes Coleta</span>
+                <span id="adm-kpi-pending" class="font-display text-3xl font-extrabold text-amber-400 block mt-1">2</span>
+              </div>
+              <div class="clean-card rounded-2xl p-4">
+                <span class="text-xs text-on-surface-variant">Erros / Estornos</span>
+                <span id="adm-kpi-rejected" class="font-display text-3xl font-extrabold text-error block mt-1">0</span>
+              </div>
+              <div class="clean-card rounded-2xl p-4">
+                <span class="text-xs text-on-surface-variant">Empresas Parceiras</span>
+                <span id="adm-kpi-partners" class="font-display text-3xl font-extrabold text-secondary block mt-1">4</span>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+              <div class="lg:col-span-7 clean-card rounded-2xl p-5 space-y-3">
+                <h3 class="font-display text-sm font-bold text-on-surface">Volume por Categoria de Resíduo</h3>
+                <div id="mgr-category-bars" class="space-y-2.5"></div>
+              </div>
+              <div class="lg:col-span-5 clean-card-emerald rounded-2xl p-5 space-y-2.5">
+                <h3 class="font-display text-sm font-bold text-primary flex items-center gap-1.5">
+                  <span class="material-symbols-outlined text-[18px]">shield_lock</span> Governança, ODS & LGPD
+                </h3>
+                <ul class="text-xs text-on-surface-variant space-y-2 leading-relaxed">
+                  <li><strong class="text-on-surface">Auditoria Semanal Anti-Fraude:</strong> Pontos pré-creditados passam pela conferência física da equipe UFMS e podem ser estornados se houver erro.</li>
+                  <li><strong class="text-on-surface">Supervisão Humana IA:</strong> A IA sugere a classificação, o usuário confirma e o coletor audita.</li>
+                  <li><strong class="text-on-surface">ODS Atendidos:</strong> ODS 11, ODS 12 e ODS 13.</li>
+                </ul>
+              </div>
+            </div>
+          </section>
+
+          <section id="view-admin-partners" class="view-section space-y-5">
+            <div class="flex flex-wrap items-center justify-between gap-3">
+              <div>
+                <h2 class="font-display text-xl md:text-2xl font-extrabold text-on-surface">Gestão de Empresas Parceiras</h2>
+                <p class="text-xs text-on-surface-variant">Adicione parceiros diretamente, envie convites oficiais via WhatsApp/PDF ou gerencie a vitrine.</p>
+              </div>
+              <div class="flex flex-wrap items-center gap-2.5">
+                <button type="button" id="btn-adm-invite-partner" class="px-4 py-2.5 rounded-xl bg-surface-high hover:bg-surface-highest border border-secondary/35 text-xs font-bold text-secondary flex items-center gap-1.5 transition-colors">
+                  <span class="material-symbols-outlined text-[18px]">forward_to_inbox</span>
+                  <span>Convidar Empresa (WhatsApp / PDF)</span>
+                </button>
+                <button type="button" id="btn-adm-add-partner" class="px-4 py-2.5 rounded-xl bg-primary text-on-primary text-xs font-bold flex items-center gap-1.5 shadow hover:brightness-105 transition-all">
+                  <span class="material-symbols-outlined text-[18px]">add_business</span>
+                  <span>Adicionar Parceiro</span>
+                </button>
+              </div>
+            </div>
+            <div id="admin-partners-list" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+          </section>
+
+          <section id="view-admin-settings" class="view-section space-y-5">
+            <div class="max-w-2xl space-y-5">
+              <div>
+                <span class="text-xs font-bold uppercase tracking-wider text-tertiary">Área Restrita • Administrador</span>
+                <h2 class="font-display text-xl font-extrabold text-on-surface">Configurações Técnicas (IA & Google Maps)</h2>
+                <p class="text-xs text-on-surface-variant mt-0.5">Configure as chaves das APIs do Google Gemini e do Google Maps JavaScript API. Esta tela é visível apenas no perfil ADM.</p>
+              </div>
+
+              <form id="ai-settings-form" class="clean-card rounded-2xl p-5 space-y-3.5">
+                <div class="flex items-center justify-between">
+                  <span class="text-xs font-bold text-on-surface">Motor de Inteligência Artificial</span>
+                  <span id="adm-ai-status-badge" class="px-2.5 py-1 rounded-full bg-surface-high text-[11px] font-semibold text-secondary">Base Local Validada</span>
+                </div>
+                <div>
+                  <label class="block text-xs font-semibold text-on-surface-variant mb-1" for="ai-provider">Provedor</label>
+                  <select id="ai-provider" class="w-full rounded-xl bg-surface-lowest border border-white/10 px-3.5 py-2.5 text-xs text-on-surface">
+                    <option value="gemini">Google Gemini API (Direto no Navegador)</option>
+                    <option value="proxy">Proxy PHP Local (Laragon • .env)</option>
+                    <option value="openai">OpenAI / Compatível</option>
+                    <option value="offline">Modo Local Validado (Offline)</option>
+                  </select>
+                </div>
+                <div id="ai-key-group">
+                  <label class="block text-xs font-semibold text-on-surface-variant mb-1" for="ai-apikey">API Key (armazenada apenas localmente)</label>
+                  <input id="ai-apikey" type="password" autocomplete="off" placeholder="AIza... ou sk-..." class="w-full rounded-xl bg-surface-lowest border border-white/10 px-3.5 py-2.5 text-xs font-mono text-on-surface" />
+                </div>
+                <div id="ai-model-group">
+                  <label class="block text-xs font-semibold text-on-surface-variant mb-1" for="ai-model">Modelo</label>
+                  <input id="ai-model" type="text" value="gemini-2.5-flash" class="w-full rounded-xl bg-surface-lowest border border-white/10 px-3.5 py-2.5 text-xs font-mono text-on-surface" />
+                </div>
+                <div id="ai-openai-url-group" class="hidden">
+                  <label class="block text-xs font-semibold text-on-surface-variant mb-1" for="ai-openai-url">Base URL</label>
+                  <input id="ai-openai-url" type="url" value="https://api.openai.com/v1" class="w-full rounded-xl bg-surface-lowest border border-white/10 px-3.5 py-2.5 text-xs font-mono text-on-surface" />
+                </div>
+                <div id="ai-test-result" class="hidden rounded-xl p-3 text-xs"></div>
+                <div class="grid grid-cols-2 gap-3 pt-1">
+                  <button type="button" id="btn-test-ai" class="py-2.5 rounded-xl bg-surface-high hover:bg-surface-highest text-xs font-bold text-secondary">Testar Conexão</button>
+                  <button type="submit" class="py-2.5 rounded-xl bg-primary text-on-primary text-xs font-bold">Salvar Configuração</button>
+                </div>
+              </form>
+
+              <!-- Configuração Google Maps JavaScript API -->
+              <form id="maps-settings-form" class="clean-card rounded-2xl p-5 space-y-3.5">
+                <div class="flex items-center justify-between">
+                  <span class="text-xs font-bold text-on-surface flex items-center gap-1.5">
+                    <span class="material-symbols-outlined text-primary text-[18px]">map</span>
+                    Google Maps JavaScript API
+                  </span>
+                  <span id="adm-maps-status-badge" class="px-2.5 py-1 rounded-full bg-surface-high text-[11px] font-semibold text-secondary">Google Maps Embed Ativo</span>
+                </div>
+                <p class="text-[11px] text-on-surface-variant leading-relaxed">
+                  O mapa real do Google Maps já funciona automaticamente nos câmpus da UFMS. Informe uma <strong class="text-on-surface">Google Maps JS API Key</strong> para ativar marcadores customizados de todos os PEVs e rotas a pé integradas no mapa.
+                </p>
+                <div>
+                  <label class="block text-xs font-semibold text-on-surface-variant mb-1" for="maps-apikey">Google Maps API Key (opcional)</label>
+                  <input id="maps-apikey" type="password" autocomplete="off" placeholder="AIzaSy..." class="w-full rounded-xl bg-surface-lowest border border-white/10 px-3.5 py-2.5 text-xs font-mono text-on-surface" />
+                </div>
+                <button type="submit" class="w-full py-2.5 rounded-xl bg-secondary text-on-secondary text-xs font-bold">Salvar Chave Google Maps</button>
+              </form>
+
+              <div class="clean-card-danger rounded-2xl p-4 flex flex-wrap items-center justify-between gap-3">
+                <div>
+                  <span class="text-xs font-bold text-error block">Resetar Dados da Demonstração</span>
+                  <span class="text-[11px] text-on-surface-variant">Volta saldo inicial, fila semanal, tela inicial e tooltips.</span>
+                </div>
+                <button type="button" id="btn-admin-reset-demo" class="px-4 py-2 rounded-xl bg-error-container text-error text-xs font-bold">Resetar Demo</button>
+              </div>
+            </div>
+          </section>
+
+        </div>
+      </main>
+
+      <!-- ==================== RODAPÉ GLOBAL (TERMOS, PRIVACIDADE, LGPD & DIREITOS AUTORAIS) ==================== -->
+      <footer id="app-footer" class="app-footer welcome-footer">
+        <div class="app-container flex flex-col md:flex-row items-center justify-between gap-3 text-center md:text-left">
+          <div class="text-[11px] text-on-surface-variant">
+            <strong class="text-on-surface">© 2026 EcoXP • UFMS</strong> — Desenvolvido pela <strong class="text-primary">Equipe Skylia</strong> (Rennan Baldutti, Orleando Dias, Cleverson Aquino, Juliana Pereira e Karine Fernandes). Todos os direitos reservados.
+          </div>
+          <div class="flex flex-wrap items-center justify-center gap-x-4 gap-y-1 text-[11px] font-semibold">
+            <button type="button" data-legal="terms" class="text-on-surface-variant hover:text-primary transition-colors">Termos de Uso</button>
+            <button type="button" data-legal="privacy" class="text-on-surface-variant hover:text-primary transition-colors">Política de Privacidade</button>
+            <button type="button" data-legal="lgpd" class="text-on-surface-variant hover:text-secondary transition-colors">LGPD (Lei 13.709/2018)</button>
+            <button type="button" data-legal="copyright" class="text-on-surface-variant hover:text-on-surface transition-colors">Direitos Autorais</button>
+          </div>
+        </div>
+      </footer>
+
+      <!-- ==================== NAVEGAÇÃO INFERIOR DINÂMICA (APENAS MOBILE) ==================== -->
+      <nav id="app-nav" class="glass-nav hidden md:hidden fixed bottom-0 inset-x-0 z-40">
+        <div id="mobile-nav-grid" class="grid grid-cols-5 h-16 px-1"></div>
+      </nav>
+
+      <!-- ==================== POPUP FLUTUANTE DE INSTALAÇÃO PWA (FECHÁVEL) ==================== -->
+      <div id="pwa-install-popup" class="pwa-popup">
+        <div class="rounded-2xl p-4 shadow-2xl space-y-3 bg-[#131b2e] border border-primary/40">
+          <div class="flex items-start justify-between gap-2">
+            <div class="flex items-center gap-2.5">
+              <img src="./assets/logo.svg" alt="EcoXP" class="w-9 h-9 rounded-xl" />
+              <div>
+                <h4 class="font-display text-xs font-extrabold text-on-surface">Instalar EcoXP como App</h4>
+                <p class="text-[11px] text-on-surface-variant">Acesso rápido na tela inicial e suporte offline.</p>
+              </div>
+            </div>
+            <button type="button" id="btn-dismiss-pwa" aria-label="Fechar" class="w-7 h-7 rounded-full bg-surface-high/80 flex items-center justify-center text-on-surface-variant hover:text-on-surface">
+              <span class="material-symbols-outlined text-[16px]">close</span>
+            </button>
+          </div>
+          <div class="flex gap-2">
+            <button type="button" id="btn-later-pwa" class="flex-1 py-2 rounded-xl bg-surface-high text-xs font-semibold text-on-surface-variant">Agora não</button>
+            <button type="button" id="btn-install-pwa" class="flex-1 py-2 rounded-xl bg-primary text-on-primary text-xs font-bold">Instalar</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- ==================== TOUR INTERATIVO DE TOOLTIPS (1º ACESSO) ==================== -->
+      <div id="tour-overlay" class="tour-overlay">
+        <div id="tour-spotlight" class="tour-spotlight"></div>
+        <div id="tour-tooltip" class="tour-tooltip space-y-3">
+          <div class="flex items-center justify-between">
+            <span id="tour-step-badge" class="px-2.5 py-0.5 rounded-full bg-primary/20 text-primary text-[10px] font-bold">Passo 1 de 5</span>
+            <button type="button" id="btn-tour-skip" class="text-xs font-semibold text-on-surface-variant hover:text-on-surface">Pular guia</button>
+          </div>
+          <div>
+            <h4 id="tour-title" class="font-display text-sm font-extrabold text-on-surface"></h4>
+            <p id="tour-desc" class="text-xs text-on-surface-variant leading-relaxed mt-1"></p>
+          </div>
+          <div class="flex items-center justify-between pt-1">
+            <button type="button" id="btn-tour-prev" class="px-3 py-1.5 rounded-lg bg-surface-high text-xs font-semibold text-on-surface-variant">Anterior</button>
+            <button type="button" id="btn-tour-next" class="px-4 py-1.5 rounded-lg bg-primary text-on-primary text-xs font-bold">Próximo</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- TOAST -->
+      <div id="eco-toast" class="eco-toast">
+        <div class="clean-card border-primary/40 rounded-xl px-4 py-3 flex items-center gap-2.5 shadow-2xl">
+          <span id="toast-icon" class="material-symbols-outlined text-primary text-[18px]">check_circle</span>
+          <span id="toast-msg" class="text-xs font-semibold text-on-surface"></span>
+        </div>
+      </div>
+
+      <!-- ==================== MODAIS ==================== -->
+      <!-- Modal: Trocar Perfil (4 Painéis) -->
+      <div id="sheet-roles" class="sheet-backdrop">
+        <div class="sheet-panel p-5 space-y-3">
+          <div class="flex items-center justify-between pb-1">
+            <div>
+              <h3 class="font-display text-base font-extrabold text-on-surface">Alternar Painel / Perfil</h3>
+              <p class="text-[11px] text-on-surface-variant">Visualize o fluxo completo sob cada papel do sistema:</p>
+            </div>
+            <button type="button" data-close-sheet="sheet-roles" class="w-8 h-8 rounded-full bg-surface-high flex items-center justify-center text-on-surface-variant">
+              <span class="material-symbols-outlined text-[18px]">close</span>
+            </button>
+          </div>
+          <div id="roles-switcher-list" class="space-y-2.5"></div>
+        </div>
+      </div>
+
+      <!-- Modal: Menu Principal (Discreto — sem API Key para usuário comum) -->
+      <div id="sheet-menu" class="sheet-backdrop">
+        <div class="sheet-panel p-5 space-y-2.5">
+          <div class="flex items-center justify-between pb-1">
+            <h3 class="font-display text-base font-extrabold text-on-surface">Menu EcoXP</h3>
+            <button type="button" data-close-sheet="sheet-menu" class="w-8 h-8 rounded-full bg-surface-high flex items-center justify-center text-on-surface-variant">
+              <span class="material-symbols-outlined text-[18px]">close</span>
+            </button>
+          </div>
+          <button type="button" id="menu-item-roles" class="w-full p-3 rounded-xl bg-surface-high/80 hover:bg-surface-highest flex items-center gap-3 text-left">
+            <span class="material-symbols-outlined text-secondary">swap_horiz</span>
+            <div>
+              <span class="text-xs font-bold text-on-surface block">Trocar Painel (Usuário / Parceiro / Coleta / ADM)</span>
+              <span class="text-[11px] text-on-surface-variant">Alternar entre os 4 perfis do ecossistema</span>
+            </div>
+          </button>
+          <button type="button" id="menu-item-tour" class="w-full p-3 rounded-xl bg-surface-high/80 hover:bg-surface-highest flex items-center gap-3 text-left">
+            <span class="material-symbols-outlined text-primary">help</span>
+            <div>
+              <span class="text-xs font-bold text-on-surface block">Rever Orientações (Tooltips)</span>
+              <span class="text-[11px] text-on-surface-variant">Passo a passo do aplicativo</span>
+            </div>
+          </button>
+          <button type="button" id="menu-item-welcome" class="w-full p-3 rounded-xl bg-surface-high/80 hover:bg-surface-highest flex items-center gap-3 text-left">
+            <span class="material-symbols-outlined text-on-surface-variant">info</span>
+            <div>
+              <span class="text-xs font-bold text-on-surface block">Tela Inicial & Equipe Skylia</span>
+              <span class="text-[11px] text-on-surface-variant">Voltar à apresentação inicial</span>
+            </div>
+          </button>
+        </div>
+      </div>
+
+      <!-- Modal: Apontar Erro e Estornar Pontos (Coletor UFMS) -->
+      <div id="sheet-reject-deposit" class="sheet-backdrop">
+        <div class="sheet-panel p-5 space-y-4">
+          <div class="flex items-center justify-between">
+            <div>
+              <span class="text-[10px] font-bold uppercase tracking-wider text-error">Auditoria Semanal • Estorno</span>
+              <h3 class="font-display text-base font-extrabold text-on-surface">Apontar Erro & Remover Pontos</h3>
+            </div>
+            <button type="button" data-close-sheet="sheet-reject-deposit" class="w-8 h-8 rounded-full bg-surface-high flex items-center justify-center text-on-surface-variant">
+              <span class="material-symbols-outlined text-[18px]">close</span>
+            </button>
+          </div>
+          <p id="reject-summary-text" class="text-xs text-on-surface-variant leading-relaxed"></p>
+          <div>
+            <label class="block text-xs font-semibold text-on-surface-variant mb-1.5" for="reject-reason-select">Motivo identificado na conferência física:</label>
+            <select id="reject-reason-select" class="w-full rounded-xl bg-surface-lowest border border-white/10 px-3 py-2.5 text-xs text-on-surface"></select>
+          </div>
+          <div class="grid grid-cols-2 gap-2.5">
+            <button type="button" data-close-sheet="sheet-reject-deposit" class="py-2.5 rounded-xl bg-surface-high text-xs font-semibold text-on-surface-variant">Cancelar</button>
+            <button type="button" id="btn-confirm-reject" class="py-2.5 rounded-xl bg-red-600 hover:bg-red-500 text-white text-xs font-bold">Confirmar Estorno</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Modal: Documentos Legais (Termos, Privacidade, LGPD, Direitos Autorais) -->
+      <div id="sheet-legal" class="sheet-backdrop">
+        <div class="sheet-panel p-5 space-y-3">
+          <div class="flex items-center justify-between">
+            <h3 id="legal-title" class="font-display text-base font-extrabold text-on-surface">Termos de Uso</h3>
+            <button type="button" data-close-sheet="sheet-legal" class="w-8 h-8 rounded-full bg-surface-high flex items-center justify-center text-on-surface-variant">
+              <span class="material-symbols-outlined text-[18px]">close</span>
+            </button>
+          </div>
+          <div id="legal-body" class="text-xs text-on-surface-variant space-y-2.5 leading-relaxed"></div>
+          <button type="button" data-close-sheet="sheet-legal" class="w-full py-2.5 rounded-xl bg-primary text-on-primary text-xs font-bold">Entendi</button>
+        </div>
+      </div>
+
+      <!-- Modal: Meus Cupons -->
+      <div id="sheet-coupons" class="sheet-backdrop">
+        <div class="sheet-panel p-5 space-y-3">
+          <div class="flex items-center justify-between">
+            <h3 class="font-display text-base font-extrabold text-on-surface">Meus Cupons EcoXP</h3>
+            <button type="button" data-close-sheet="sheet-coupons" class="w-8 h-8 rounded-full bg-surface-high flex items-center justify-center text-on-surface-variant">
+              <span class="material-symbols-outlined text-[18px]">close</span>
+            </button>
+          </div>
+          <div id="my-coupons-list" class="space-y-2.5"></div>
+        </div>
+      </div>
+
+      <!-- Modal: ADM Adicionar Parceiro Diretamente -->
+      <div id="sheet-adm-add-partner" class="sheet-backdrop">
+        <div class="sheet-panel p-5 space-y-4">
+          <div class="flex items-center justify-between">
+            <div>
+              <span class="text-[10px] font-bold uppercase tracking-wider text-primary">Administração • Cadastro Direto</span>
+              <h3 class="font-display text-base font-extrabold text-on-surface">Adicionar Empresa Parceira</h3>
+            </div>
+            <button type="button" data-close-sheet="sheet-adm-add-partner" class="w-8 h-8 rounded-full bg-surface-high flex items-center justify-center text-on-surface-variant">
+              <span class="material-symbols-outlined text-[18px]">close</span>
+            </button>
+          </div>
+          <form id="adm-add-partner-form" class="space-y-3">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <label class="block text-xs font-semibold text-on-surface-variant mb-1" for="adm-p-company">Nome da Empresa *</label>
+                <input id="adm-p-company" type="text" required placeholder="Ex.: Padaria Universitária" class="w-full rounded-xl bg-surface-lowest border border-white/10 px-3 py-2 text-xs text-on-surface" />
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-on-surface-variant mb-1" for="adm-p-cnpj">CNPJ *</label>
+                <input id="adm-p-cnpj" type="text" required placeholder="00.000.000/0001-00" class="w-full rounded-xl bg-surface-lowest border border-white/10 px-3 py-2 text-xs font-mono text-on-surface" />
+              </div>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <label class="block text-xs font-semibold text-on-surface-variant mb-1" for="adm-p-segment">Segmento</label>
+                <select id="adm-p-segment" class="w-full rounded-xl bg-surface-lowest border border-white/10 px-3 py-2 text-xs text-on-surface">
+                  <option value="Alimentação">Alimentação</option>
+                  <option value="Papelaria e Impressão">Papelaria / Gráfica</option>
+                  <option value="Tecnologia & Reparo">Tecnologia & Reparo</option>
+                  <option value="Produtos Sustentáveis">Loja Sustentável</option>
+                  <option value="Serviços & Cultura">Serviços / Cultura</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-on-surface-variant mb-1" for="adm-p-campus">Câmpus UFMS</label>
+                <select id="adm-p-campus" class="w-full rounded-xl bg-surface-lowest border border-white/10 px-3 py-2 text-xs text-on-surface">
+                  <option value="Chapadão do Sul (CPCS)">Chapadão do Sul (CPCS)</option>
+                  <option value="Campo Grande (Cidade Universitária)">Campo Grande (Cidade Universitária)</option>
+                  <option value="Ponta Porã (CPPP)">Ponta Porã (CPPP)</option>
+                  <option value="Três Lagoas (CPTL)">Três Lagoas (CPTL)</option>
+                  <option value="Paranaíba (CPAR)">Paranaíba (CPAR)</option>
+                  <option value="Todos os Câmpus UFMS">Todos os Câmpus UFMS</option>
+                </select>
+              </div>
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-on-surface-variant mb-1" for="adm-p-reward">Produto ou Desconto Oferecido *</label>
+              <input id="adm-p-reward" type="text" required placeholder="Ex.: Suco Natural ou 15% OFF" class="w-full rounded-xl bg-surface-lowest border border-white/10 px-3 py-2 text-xs text-on-surface" />
+            </div>
+            <div class="grid grid-cols-2 gap-3">
+              <div>
+                <label class="block text-xs font-semibold text-on-surface-variant mb-1" for="adm-p-cost">Valor em EcoPts *</label>
+                <input id="adm-p-cost" type="number" min="20" max="5000" value="150" required class="w-full rounded-xl bg-surface-lowest border border-white/10 px-3 py-2 text-xs text-on-surface" />
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-on-surface-variant mb-1" for="adm-p-stock">Estoque Mensal *</label>
+                <input id="adm-p-stock" type="number" min="1" max="500" value="25" required class="w-full rounded-xl bg-surface-lowest border border-white/10 px-3 py-2 text-xs text-on-surface" />
+              </div>
+            </div>
+            <button type="submit" class="w-full py-3 rounded-xl bg-primary text-on-primary text-xs font-bold">Salvar & Publicar Parceiro</button>
+          </form>
+        </div>
+      </div>
+
+      <!-- Modal: Convite Oficial de Parceria (WhatsApp & PDF) -->
+      <div id="sheet-invite-partner" class="sheet-backdrop">
+        <div class="sheet-panel p-5 space-y-3.5">
+          <div class="flex items-center justify-between">
+            <div>
+              <span class="text-[10px] font-bold uppercase tracking-wider text-secondary">Captação de Parceiros • EcoXP UFMS</span>
+              <h3 class="font-display text-base font-extrabold text-on-surface">Convite Oficial (WhatsApp / PDF)</h3>
+            </div>
+            <button type="button" data-close-sheet="sheet-invite-partner" class="w-8 h-8 rounded-full bg-surface-high flex items-center justify-center text-on-surface-variant">
+              <span class="material-symbols-outlined text-[18px]">close</span>
+            </button>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+            <div>
+              <label class="block text-[11px] font-semibold text-on-surface-variant mb-1" for="invite-company-name">Nome da Empresa (opcional)</label>
+              <input id="invite-company-name" type="text" placeholder="Ex.: Café Central" class="w-full rounded-xl bg-surface-lowest border border-white/10 px-3 py-2 text-xs text-on-surface" />
+            </div>
+            <div>
+              <label class="block text-[11px] font-semibold text-on-surface-variant mb-1" for="invite-whatsapp">WhatsApp com DDD (opcional)</label>
+              <input id="invite-whatsapp" type="tel" placeholder="Ex.: 67999998888" class="w-full rounded-xl bg-surface-lowest border border-white/10 px-3 py-2 text-xs font-mono text-on-surface" />
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-[11px] font-semibold text-on-surface-variant mb-1" for="invite-message-text">Mensagem pronta de convite (editável):</label>
+            <textarea id="invite-message-text" rows="8" class="w-full rounded-xl bg-surface-lowest border border-white/10 p-3 text-xs text-on-surface leading-relaxed focus:outline-none focus:border-secondary"></textarea>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+            <button type="button" id="btn-invite-whatsapp" class="py-2.5 px-3 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold flex items-center justify-center gap-1.5">
+              <span class="material-symbols-outlined text-[17px]">chat</span> WhatsApp
+            </button>
+            <button type="button" id="btn-invite-pdf" class="py-2.5 px-3 rounded-xl bg-secondary text-on-secondary text-xs font-bold flex items-center justify-center gap-1.5">
+              <span class="material-symbols-outlined text-[17px]">picture_as_pdf</span> Gerar PDF
+            </button>
+            <button type="button" id="btn-invite-copy" class="py-2.5 px-3 rounded-xl bg-surface-high hover:bg-surface-highest text-on-surface text-xs font-bold flex items-center justify-center gap-1.5">
+              <span class="material-symbols-outlined text-[17px]">content_copy</span> Copiar
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Modal: Foto PEV Real -->
+      <div id="sheet-pev-photo" class="sheet-backdrop">
+        <div class="sheet-panel p-5 space-y-3">
+          <div class="flex items-center justify-between">
+            <h3 class="font-display text-base font-bold text-on-surface">PEV Físico — Eletroeletrônicos e Pilhas</h3>
+            <button type="button" data-close-sheet="sheet-pev-photo" class="w-8 h-8 rounded-full bg-surface-high flex items-center justify-center text-on-surface-variant">
+              <span class="material-symbols-outlined text-[18px]">close</span>
+            </button>
+          </div>
+          <div class="rounded-xl overflow-hidden bg-surface-lowest">
+            <img src="./assets/coletor.jpeg" alt="Coletor Green Eletron" class="w-full h-80 object-contain" />
+          </div>
+          <p class="text-xs text-on-surface-variant leading-relaxed">
+            Referência real de coletor (Green Eletron): recebe eletroeletrônicos e pilhas, com aviso expresso para <strong class="text-error">não descartar lâmpadas</strong>.
+          </p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <script src="./js/data.js"></script>
+  <script src="./js/ai.js"></script>
+  <script src="./js/app.js"></script>
+</body>
+</html>

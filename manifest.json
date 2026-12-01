@@ -1,0 +1,53 @@
+{
+  "name": "EcoXP • UFMS — Descarte Tecnológico Inteligente",
+  "short_name": "EcoXP UFMS",
+  "description": "Plataforma universitária inteligente de incentivo à economia circular e descarte consciente de resíduos eletroeletrônicos com IA e gamificação.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#0b1326",
+  "theme_color": "#0b1326",
+  "lang": "pt-BR",
+  "categories": ["education", "utilities", "lifestyle"],
+  "icons": [
+    {
+      "src": "./assets/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./assets/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./assets/logo.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Scanner IA",
+      "short_name": "Scanner",
+      "description": "Identificar resíduo eletroeletrônico com câmera e IA",
+      "url": "./index.html#scanner"
+    },
+    {
+      "name": "Ecopontos UFMS",
+      "short_name": "Mapa",
+      "description": "Encontrar pontos de coleta no câmpus",
+      "url": "./index.html#ecopontos"
+    },
+    {
+      "name": "Validar Descarte",
+      "short_name": "Validar QR",
+      "description": "Registrar descarte no PEV via QR Code",
+      "url": "./index.html#validacao"
+    }
+  ]
+}
